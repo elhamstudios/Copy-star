@@ -27,7 +27,7 @@ document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=
 $("portal-switch").addEventListener("click",()=>setView(activeView==="customer"?"overview":"customer"));
 $("new-order-btn").addEventListener("click",()=>setView("customer"));
 document.querySelectorAll("[data-view]").forEach(b=>{if(!b.classList.contains("nav-item"))b.addEventListener("click",()=>setView(b.dataset.view));});
-$("role-preview").addEventListener("change",e=>setView(e.target.value==="employee"?"team":e.target.value));
+$("role-preview").addEventListener("change",e=>setView(e.target.value));
 function renderOrders(view="overview"){
  const body=$("orders-body"); let rows=orders;
  if(view==="quotations") rows=orders.filter(o=>o.status==="Quote review"||o.status==="Quotation sent");
