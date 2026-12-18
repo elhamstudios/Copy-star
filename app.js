@@ -31,7 +31,7 @@ function setView(view){
  $("staff-view").classList.toggle("hidden",customer||!!role);
  $("customer-view").classList.toggle("hidden",!customer);
  $("role-workspace").classList.toggle("hidden",!role);
- $("page-title").textContent=customer?"Customer portal":role?role.title:({overview:"Overview",orders:"Print orders",customers:"Customers",quotations:"Quotations",production:"Production",inventory:"Inventory",equipment:"Equipment",finance:"Finance",reports:"Reports",team:"Team & access"}[view]||"Overview");
+ $("page-title").textContent=customer?"Customer portal":role?role.title:({overview:"Overview",orders:"Enquiries & orders",customers:"Customers",quotations:"Quotations",production:"Production",inventory:"Inventory",equipment:"Equipment",finance:"Finance",reports:"Reports",team:"Team & access"}[view]||"Overview");
  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
  if(role) renderRole(view);
  if(customer){
