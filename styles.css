@@ -233,3 +233,14 @@ footer{padding:27px 0 20px;color:#9298a2;font-size:9px}
 .invite-note{font-size:10px;color:#858b96;line-height:1.6}
 @media(max-width:850px){.invite-form{grid-template-columns:1fr 1fr}.invite-form button{grid-column:1/-1}}
 @media(max-width:600px){.invite-form{grid-template-columns:1fr}.invite-form button{grid-column:auto}.module-table table{min-width:600px}}
+
+.demo-banner{margin:0 -42px;padding:7px 42px;background:#fff0f0;color:#a9141b;border-bottom:1px solid #f2d2d3;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.assistant-intro{max-width:760px;padding:10px 0}
+.assistant-intro>b{font:800 18px Manrope}
+.assistant-intro>p{font-size:11px;color:#858b96}
+.assistant-prompts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.assistant-answer{background:#f6f7f8;border:1px solid #e7e8eb;border-radius:7px;padding:16px;font-size:12px;line-height:1.7;color:#4d535d;min-height:75px}
+.assistant-form{display:flex;gap:8px;margin-top:12px}
+.assistant-form input{flex:1;min-width:0;border:1px solid #e2e4e8;border-radius:6px;padding:12px;font:11px "DM Sans"}
+.assistant-form .primary-btn{margin:0}
+@media(max-width:700px){.demo-banner{margin:0 -14px;padding:8px 14px;font-size:8px;line-height:1.5}.assistant-form{flex-direction:column}.assistant-form .primary-btn{width:100%}}
