@@ -9,7 +9,7 @@ const rolePages={
  production:{title:"Production floor",intro:"Track approved print jobs from preparation through quality checks.",metrics:[["READY TO START","—","Approved jobs"],["PRINTING","—","Currently running"],["FINISHING","—","Binding and finishing"],["QUALITY CHECK","—","Awaiting inspection"]],sections:[["Production queue","Prioritise jobs by promised deadline, complexity and machine availability."],["Quality control","Record checks, reprints and completion notes before handover."],["Machine availability","View equipment status and report maintenance requirements."]]}
 };
 let customerWordTimer=null;
-const customerWords=["Made simple.","Made seamless.","Made professional."];
+const customerWords=["Made simple.","Made seamless.","Built around you.","Made professional."];
 let customerWordIndex=0;
 function startCustomerMotion(){
  const word=document.querySelector(".rotating-word");
@@ -72,6 +72,6 @@ $("order-form").addEventListener("submit",e=>{
  e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget).entries());
  const order={...data,id:"CS-"+String(Date.now()).slice(-6),status:"Quote review",date:new Date().toLocaleDateString("en-ZA",{day:"2-digit",month:"short",year:"numeric"})};
  orders.push(order);e.currentTarget.reset();updateMetrics();renderOrders();setView("overview");
- toast("Demo request received. Connect database, secure uploads and notifications for live use.");
+ toast("Demo enquiry received. Connect secure database, uploads and notifications before live business use.");
 });
 renderOrders();updateMetrics();
