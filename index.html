@@ -18,10 +18,18 @@
       <button class="nav-item" data-view="customers"><span>♙</span> Customers</button>
       <button class="nav-item" data-view="quotations"><span>▧</span> Quotations</button>
       <button class="nav-item" data-view="production"><span>⚙</span> Production</button>
+      <div class="workspace-label extra-label">BUSINESS CONTROL</div>
+      <button class="nav-item" data-view="owner"><span>◆</span> Owner dashboard</button>
+      <button class="nav-item" data-view="manager"><span>▦</span> Manager workspace</button>
+      <button class="nav-item" data-view="team"><span>♙</span> Team & access</button>
+      <button class="nav-item" data-view="inventory"><span>▣</span> Inventory</button>
+      <button class="nav-item" data-view="equipment"><span>▤</span> Equipment</button>
+      <button class="nav-item" data-view="finance"><span>＄</span> Finance</button>
+      <button class="nav-item" data-view="reports"><span>▥</span> Reports</button>
       <div class="sidebar-bottom"><div class="online-dot"></div><div><b>Workspace ready</b><small>ELHAM CopyStar OS</small></div></div>
     </aside>
     <main class="main">
-      <header class="topbar"><div><div class="eyebrow">COPY CENTER OPERATIONS</div><h1 id="page-title">Overview</h1></div><div class="top-actions"><button class="switch-btn" id="portal-switch">Customer portal ↗</button><div class="avatar">CS</div></div></header>
+      <header class="topbar"><div><div class="eyebrow">COPY CENTER OPERATIONS</div><h1 id="page-title">Overview</h1></div><div class="top-actions"><button class="switch-btn" id="portal-switch">Customer portal ↗</button><select id="role-preview" class="role-preview" aria-label="Preview dashboard role"><option value="owner">Owner view</option><option value="manager">Manager view</option><option value="employee">Employee view</option><option value="production">Production view</option></select><div class="avatar">CS</div></div></header>
       <section id="staff-view">
         <div class="welcome-row"><div><h2>Good day, CopyStar.</h2><p>Here’s what’s happening across your print operations.</p></div><button class="primary-btn" id="new-order-btn">＋ New order</button></div>
         <div class="metric-grid">
@@ -44,6 +52,7 @@
           <form id="order-form"><div class="form-grid"><label>Full name *<input name="name" required placeholder="Your name"></label><label>Email address *<input name="email" type="email" required placeholder="you@example.com"></label><label>Phone number<input name="phone" type="tel" placeholder="+27"></label><label>Company / organisation<input name="company" placeholder="Company name (optional)"></label><label>Print service *<select name="service" required><option value="">Choose a service</option><option>Document printing</option><option>Photocopying</option><option>Business cards</option><option>Flyers & brochures</option><option>Posters & large format</option><option>Binding & finishing</option><option>Other</option></select></label><label>Paper size<select name="size"><option>A4</option><option>A3</option><option>A5</option><option>Custom / not sure</option></select></label><label>Quantity *<input name="quantity" type="number" min="1" required placeholder="e.g. 100"></label><label>Colour<select name="colour"><option>Black & white</option><option>Full colour</option><option>Mixed / not sure</option></select></label><label class="full">Additional instructions<textarea name="notes" rows="4" placeholder="Pages, single/double-sided, paper type, finishing, deadline..."></textarea></label><label class="full">File link (optional)<input name="file" type="url" placeholder="Paste a Google Drive / OneDrive link to your files"><small>File upload integration will be connected in the next build stage.</small></label></div><button class="primary-btn submit-btn" type="submit">Submit quotation request →</button><p class="form-footnote">No payment is taken at this stage. CopyStar will review your request and send a quotation.</p></form>
         </section><aside class="panel help-panel"><h3>What happens next?</h3><div class="help-step"><b>1</b><p><strong>Send your request</strong><small>Give us the details of your print job.</small></p></div><div class="help-step"><b>2</b><p><strong>We review it</strong><small>Our team checks the specifications and pricing.</small></p></div><div class="help-step"><b>3</b><p><strong>Receive your quote</strong><small>Accept or decline the quotation.</small></p></div><div class="help-step"><b>4</b><p><strong>We get to work</strong><small>Payment and production are arranged after approval.</small></p></div><div class="contact-card"><small>NEED HELP?</small><strong>(010) 442 8950</strong><span>sales@copystar.co.za</span></div></aside></div>
       </section>
+      <section id="role-workspace" class="hidden"></section>
       <footer>ELHAM CopyStar OS <span>•</span> Built by ELHAM Studios</footer>
     </main>
   </div>
