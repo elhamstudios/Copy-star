@@ -176,3 +176,15 @@ if(role)renderRole(view);else if(module)renderModule(view);else if(view==="overv
 if(customer){startCustomerMotion();renderCustomerTracking()}
 };
 function renderCustomerTracking(){let el=$("customer-tracking");if(!el){el=document.createElement("section");el.id="customer-tracking";el.className="panel";$("customer-view").appendChild(el)}el.innerHTML='<div class="panel-heading"><div><h3>Track a customer order</h3><p>Sample orders show how the eleven-stage tracker will look.</p></div><span class="demo-label">SAMPLE DATA</span></div>'+orders.slice(0,4).map(o=>'<div class="customer-order"><div class="order-line"><b>'+demoSafe(o.id)+' · '+demoSafe(o.product)+'</b><span class="status">'+demoStage(o)+'</span></div><div class="stage-track">'+DEMO_STAGES.map((s,i)=>'<i class="'+(i<=demoIndex(o)?"done":"")+'"></i>').join("")+'</div><small>'+demoSafe(o.branch)+' · '+(o.quote?demoMoney(o.quote):"Quotation pending")+'</small></div>').join("")}
+
+/* Repaint seeded records after the demo layer is installed. */
+updateMetrics=function(){
+ $("order-count").textContent=orders.length;
+ $("metric-open").textContent=orders.filter(o=>demoIndex(o)<10).length;
+ $("metric-quotes").textContent=orders.filter(o=>[2,3].includes(demoIndex(o))).length;
+ $("metric-production").textContent=orders.filter(o=>[5,6,7].includes(demoIndex(o))).length;
+ $("metric-completed").textContent=orders.filter(o=>demoIndex(o)===10).length;
+};
+renderOrders("overview");
+updateMetrics();
+setView("overview");
