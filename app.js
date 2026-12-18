@@ -32,13 +32,14 @@ function startCustomerMotion(){
  },3000);
 }
 function setView(view){
+ if(view==="team")view="owner";
  activeView=view;
  const customer=view==="customer", role=rolePages[view];
  $("staff-view").classList.toggle("hidden",customer||!!role);
  $("customer-view").classList.toggle("hidden",!customer);
  $("role-workspace").classList.toggle("hidden",!role);
  $("page-title").textContent=customer?"Customer portal":role?role.title:({overview:"Overview",orders:"Enquiries & orders",customers:"Customers",quotations:"Quotations",production:"Production",inventory:"Inventory",equipment:"Equipment",finance:"Finance",reports:"Reports",team:"Team & access"}[view]||"Overview");
- document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+ document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===(view==="owner"?"team":view)));
  if(role) renderRole(view);
  if(customer){
    $("customer-view").classList.remove("customer-view-enter");
