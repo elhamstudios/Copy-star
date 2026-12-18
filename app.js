@@ -8,6 +8,23 @@ const rolePages={
  employee:{title:"My workspace",intro:"Your assigned work, priorities and updates in one place.",metrics:[["MY TASKS","—","Assigned to you"],["DUE TODAY","—","Time-sensitive work"],["IN PROGRESS","—","Currently working on"],["COMPLETED","—","Finished tasks"]],sections:[["My task list","See assigned jobs, instructions, deadlines and required files."],["Updates","Receive changes to job specifications and manager instructions."],["Help & handover","Flag a problem or hand a completed job to the next team member."]]},
  production:{title:"Production floor",intro:"Track approved print jobs from preparation through quality checks.",metrics:[["READY TO START","—","Approved jobs"],["PRINTING","—","Currently running"],["FINISHING","—","Binding and finishing"],["QUALITY CHECK","—","Awaiting inspection"]],sections:[["Production queue","Prioritise jobs by promised deadline, complexity and machine availability."],["Quality control","Record checks, reprints and completion notes before handover."],["Machine availability","View equipment status and report maintenance requirements."]]}
 };
+let customerWordTimer=null;
+const customerWords=["Made simple.","Made seamless.","Made professional."];
+let customerWordIndex=0;
+function startCustomerMotion(){
+ const word=document.querySelector(".rotating-word");
+ if(!word)return;
+ if(customerWordTimer)clearInterval(customerWordTimer);
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ customerWordTimer=setInterval(()=>{
+   word.classList.add("word-out");
+   setTimeout(()=>{
+     customerWordIndex=(customerWordIndex+1)%customerWords.length;
+     word.textContent=customerWords[customerWordIndex];
+     word.classList.remove("word-out");
+   },280);
+ },3000);
+}
 function setView(view){
  activeView=view;
  const customer=view==="customer", role=rolePages[view];
@@ -17,6 +34,12 @@ function setView(view){
  $("page-title").textContent=customer?"Customer portal":role?role.title:({overview:"Overview",orders:"Print orders",customers:"Customers",quotations:"Quotations",production:"Production",inventory:"Inventory",equipment:"Equipment",finance:"Finance",reports:"Reports",team:"Team & access"}[view]||"Overview");
  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
  if(role) renderRole(view);
+ if(customer){
+   $("customer-view").classList.remove("customer-view-enter");
+   void $("customer-view").offsetWidth;
+   $("customer-view").classList.add("customer-view-enter");
+   startCustomerMotion();
+ }else if(customerWordTimer){clearInterval(customerWordTimer);customerWordTimer=null;}
  if(!customer&&!role) renderOrders(view);
 }
 function renderRole(role){
