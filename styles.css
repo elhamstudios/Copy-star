@@ -159,3 +159,42 @@ footer{padding:27px 0 20px;color:#9298a2;font-size:9px}
 .role-notice b{font:700 11px Manrope;display:block;margin-bottom:7px}
 .role-notice p{margin:0}
 @media(max-width:700px){.role-preview{max-width:105px;padding:8px 6px;font-size:9px}.role-welcome{align-items:flex-start;flex-direction:column;padding:25px 0 17px}.role-welcome h2{font-size:20px}.role-section-grid{grid-template-columns:1fr}.role-card{min-height:155px}.extra-label{display:none}}
+
+
+/* Customer portal motion system — CopyStar red identity */
+.customer-hero{isolation:isolate}
+.customer-hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 82% 22%,#d719201c,transparent 42%)}
+.customer-hero-title{perspective:700px}
+.rotating-word{display:inline-block;transform-origin:50% 100%;animation:copyStarWordIn .7s cubic-bezier(.2,.75,.25,1) both}
+.rotating-word.word-out{animation:copyStarWordOut .28s ease-in both}
+@keyframes copyStarWordIn{from{opacity:0;transform:translateY(24px) rotateX(-22deg);filter:blur(5px)}to{opacity:1;transform:translateY(0) rotateX(0);filter:blur(0)}}
+@keyframes copyStarWordOut{to{opacity:0;transform:translateY(-14px) rotateX(16deg);filter:blur(4px)}}
+.customer-hero .eyebrow{animation:copyStarFadeUp .65s .08s both}
+.customer-hero-title{animation:copyStarFadeUp .7s .16s both}
+.customer-hero p{animation:copyStarFadeUp .7s .25s both}
+.hero-tags span{animation:copyStarFadeUp .55s both}
+.hero-tags span:nth-child(2){animation-delay:.12s}
+.hero-tags span:nth-child(3){animation-delay:.2s}
+.customer-grid>.panel{animation:copyStarFadeUp .7s .12s both}
+.customer-grid>.help-panel{animation-delay:.22s}
+.customer-grid .help-step{animation:copyStarFadeUp .5s both}
+.customer-grid .help-step:nth-of-type(2){animation-delay:.08s}
+.customer-grid .help-step:nth-of-type(3){animation-delay:.15s}
+.customer-grid .help-step:nth-of-type(4){animation-delay:.22s}
+.customer-grid .help-step:nth-of-type(5){animation-delay:.29s}
+@keyframes copyStarFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.customer-view-enter{animation:copyStarPageIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes copyStarPageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.customer-view-exit{animation:copyStarPageOut .18s ease both}
+@keyframes copyStarPageOut{to{opacity:0;transform:translateY(-5px)}}
+.customer-view .form-grid label{transition:transform .18s ease}
+.customer-view .form-grid label:focus-within{transform:translateY(-1px)}
+.customer-view .submit-btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s}
+.customer-view .submit-btn:active{transform:scale(.985)}
+.customer-view .submit-btn:focus-visible,.customer-view .switch-btn:focus-visible{outline:3px solid #d7192050;outline-offset:3px}
+.customer-view .hero-tags span{transition:background .2s,border-color .2s,transform .2s}
+.customer-view .hero-tags span:hover{background:#d7192020;border-color:#d71920;transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){
+ .customer-hero *,#customer-view *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .rotating-word{opacity:1;transform:none;filter:none}
+}
