@@ -244,3 +244,95 @@ footer{padding:27px 0 20px;color:#9298a2;font-size:9px}
 .assistant-form input{flex:1;min-width:0;border:1px solid #e2e4e8;border-radius:6px;padding:12px;font:11px "DM Sans"}
 .assistant-form .primary-btn{margin:0}
 @media(max-width:700px){.demo-banner{margin:0 -14px;padding:8px 14px;font-size:8px;line-height:1.5}.assistant-form{flex-direction:column}.assistant-form .primary-btn{width:100%}}
+
+
+/* CopyStar OS — glass surfaces, ambient light and motion polish */
+:root{
+  --glass-bg:rgba(255,255,255,.72);
+  --glass-border:rgba(255,255,255,.78);
+  --glass-shadow:0 14px 38px rgba(22,25,31,.075),inset 0 1px 0 rgba(255,255,255,.82);
+  --glass-red:rgba(215,25,32,.13);
+}
+body{
+  background:
+    radial-gradient(ellipse at 78% 8%,rgba(215,25,32,.075),transparent 34rem),
+    radial-gradient(ellipse at 12% 72%,rgba(95,105,120,.07),transparent 32rem),
+    #f1f2f4;
+  background-attachment:fixed;
+}
+.app-shell{background:transparent}
+.main{position:relative;isolation:isolate}
+.main:before{
+  content:"";position:fixed;z-index:-1;pointer-events:none;
+  width:420px;height:420px;right:4vw;top:17vh;border-radius:50%;
+  background:radial-gradient(circle,rgba(215,25,32,.10),rgba(215,25,32,.025) 42%,transparent 70%);
+  filter:blur(18px);animation:copyStarAmbient 13s ease-in-out infinite alternate;
+}
+.main:after{
+  content:"";position:fixed;z-index:-1;pointer-events:none;
+  width:340px;height:340px;left:20vw;bottom:2vh;border-radius:50%;
+  background:radial-gradient(circle,rgba(100,108,120,.10),transparent 68%);
+  filter:blur(22px);animation:copyStarAmbient 17s ease-in-out infinite alternate-reverse;
+}
+@keyframes copyStarAmbient{from{transform:translate3d(-12px,8px,0) scale(.94)}to{transform:translate3d(18px,-14px,0) scale(1.08)}}
+.panel,.metric,.role-card,.quick-card,.contact-card,.assistant-answer,.role-notice{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+  backdrop-filter:blur(18px) saturate(135%);
+}
+.metric,.panel,.role-card,.quick-card{
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .28s ease,background .28s ease;
+}
+.metric:hover,.role-card:hover,.quick-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(215,25,32,.22);
+  box-shadow:0 18px 42px rgba(22,25,31,.11),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.panel:hover{border-color:rgba(215,25,32,.13)}
+.sidebar{
+  background:linear-gradient(155deg,rgba(23,25,29,.97),rgba(15,16,19,.94));
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  box-shadow:12px 0 38px rgba(10,12,16,.10);
+}
+.topbar{
+  background:rgba(244,245,247,.58);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+.nav-item{transition:background .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease}
+.nav-item:hover{transform:translateX(3px)}
+.nav-item.active{background:linear-gradient(100deg,rgba(215,25,32,.18),rgba(255,255,255,.055));box-shadow:inset 3px 0 #ed343b,0 5px 18px rgba(0,0,0,.12)}
+.primary-btn,.switch-btn,.text-btn{
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;
+}
+.primary-btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(215,25,32,.24)}
+.primary-btn:active,.switch-btn:active,.text-btn:active{transform:scale(.975)}
+.metric{animation:copyStarCardIn .62s cubic-bezier(.2,.7,.2,1) both}
+.metric:nth-child(2){animation-delay:.07s}.metric:nth-child(3){animation-delay:.14s}.metric:nth-child(4){animation-delay:.21s}
+.content-grid>.panel,.role-section-grid>.panel,.role-section-grid>.role-card{animation:copyStarCardIn .65s cubic-bezier(.2,.7,.2,1) both}
+@keyframes copyStarCardIn{from{opacity:0;transform:translateY(13px) scale(.99);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.status,.demo-label,.coming-label{box-shadow:0 2px 8px rgba(30,35,42,.045)}
+.form-grid input,.form-grid select,.form-grid textarea,.invite-form input,.invite-form select,.assistant-form input{
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus,.invite-form input:focus,.invite-form select:focus,.assistant-form input:focus{
+  background:rgba(255,255,255,.94);box-shadow:0 0 0 4px rgba(215,25,32,.09),0 5px 16px rgba(30,35,42,.045);
+}
+.customer-hero{
+  background:linear-gradient(120deg,rgba(19,21,25,.98),rgba(38,40,46,.92));
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 18px 44px rgba(16,18,22,.19),inset 0 1px 0 rgba(255,255,255,.09);
+}
+.toast{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12)}
+@media(max-width:700px){
+  .main:before{width:260px;height:260px;right:-100px;top:20vh}
+  .main:after{width:220px;height:220px;left:4vw}
+  .panel,.metric,.role-card,.quick-card,.contact-card,.assistant-answer,.role-notice{
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+  .metric,.content-grid>.panel,.role-section-grid>.panel,.role-section-grid>.role-card{opacity:1;transform:none;filter:none}
+}
