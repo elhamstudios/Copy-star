@@ -336,3 +336,24 @@ body{
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
   .metric,.content-grid>.panel,.role-section-grid>.panel,.role-section-grid>.role-card{opacity:1;transform:none;filter:none}
 }
+
+
+/* Mobile brand mark: show the complete logo instead of cropping it */
+@media(max-width:700px){
+  .sidebar{width:76px;min-width:76px;padding:21px 8px}
+  .brand{
+    width:100%;min-height:46px;height:46px;
+    display:flex;align-items:center;justify-content:center;
+    padding:0 0 30px;margin:0 auto;overflow:visible;
+  }
+  .brand img{
+    display:block;width:58px;max-width:100%;height:auto;max-height:30px;
+    object-fit:contain;object-position:center;
+    filter:brightness(0) invert(1);
+  }
+  .brand span{display:none}
+}
+@media(max-width:390px){
+  .sidebar{width:70px;min-width:70px}
+  .brand img{width:52px}
+}
