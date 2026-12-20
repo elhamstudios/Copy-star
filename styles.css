@@ -556,3 +556,14 @@ footer{color:#747c87}
  .pipeline-board{grid-template-columns:repeat(5,205px)}
  .module-form-panel{padding:14px}
 }
+
+
+/* Connected company map hub and department wiring */
+.map-hub{width:max-content;max-width:100%;margin:0 auto 23px;display:flex;align-items:center;gap:12px;padding:11px 17px;border:1px solid rgba(215,25,32,.42);border-radius:7px;background:linear-gradient(120deg,rgba(215,25,32,.15),rgba(28,33,40,.96) 48%);box-shadow:0 8px 24px rgba(0,0,0,.18);position:relative}
+.map-hub:after{content:"";position:absolute;left:50%;top:100%;height:24px;border-left:1px solid rgba(215,25,32,.52)}
+.hub-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:#d71920;color:#fff;font:800 11px Manrope;box-shadow:0 0 0 4px rgba(215,25,32,.12)}
+.map-hub>div{display:grid;gap:3px}.map-hub>div b{font:800 11px Manrope;color:#f4f5f6}.map-hub>div small{font-size:8px;color:#a2abb6}
+.hub-state{margin-left:8px;padding:6px 8px;border:1px solid #3a414c;border-radius:4px;color:#aab2bd;font-size:7px;font-weight:800;letter-spacing:.7px}
+.map-grid:before{content:"";position:absolute;left:16.66%;right:16.66%;top:-1px;border-top:1px solid rgba(215,25,32,.38)}
+.map-grid{padding-top:12px}
+@media(max-width:700px){.map-hub{margin-bottom:18px;padding:9px 11px}.map-hub:after{height:19px}.hub-state{display:none}.map-grid:before{left:25%;right:25%}}
