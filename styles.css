@@ -567,3 +567,20 @@ footer{color:#747c87}
 .map-grid:before{content:"";position:absolute;left:16.66%;right:16.66%;top:-1px;border-top:1px solid rgba(215,25,32,.38)}
 .map-grid{padding-top:12px}
 @media(max-width:700px){.map-hub{margin-bottom:18px;padding:9px 11px}.map-hub:after{height:19px}.hub-state{display:none}.map-grid:before{left:25%;right:25%}}
+
+
+/* Monthly team calendar */
+.calendar-panel{padding:18px;margin:16px 0}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.calendar-head h3{font:800 15px Manrope;color:#f2f3f4;margin:0 0 5px}
+.calendar-head p{font-size:9px;color:#929aa5;margin:0}
+.calendar-head>div:last-child{display:flex;gap:5px}
+.calendar-head .text-btn{min-width:34px;padding:7px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar-weekday{text-align:center;padding:8px 2px;color:#858e9a;font-size:8px;font-weight:800;letter-spacing:.7px}
+.calendar-cell{min-height:76px;padding:7px;background:#11151a;border:1px solid #2a3038;border-radius:4px;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.calendar-cell>b{font:700 10px Manrope;color:#e7e9ec}
+.calendar-cell small{display:block;padding:3px 4px;background:rgba(215,25,32,.13);border-left:2px solid #d71920;border-radius:2px;color:#ff9a9e;font-size:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calendar-cell em{font-size:7px;color:#9da6b2;font-style:normal}
+.calendar-blank{background:transparent;border-color:transparent}
+@media(max-width:650px){.calendar-panel{padding:10px}.calendar-grid{gap:3px}.calendar-cell{min-height:58px;padding:4px 3px}.calendar-weekday{font-size:7px}.calendar-cell small{font-size:6px;padding:2px}.calendar-head h3{font-size:13px}}
