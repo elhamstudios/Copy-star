@@ -1,83 +1,298 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#111111">
-  <title>ELHAM CopyStar OS</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<title>CopyStar OS</title>
+<meta name="claude:search" content="Demo of ELHAM CopyStar OS, a business operating system for Copystar, a South African supplier of Kyocera and Sharp printers, visual solutions, PABX and voice, and energy solutions. A customer portal takes quotation requests and shows an eleven-stage order tracker. An owner and eight staff roles manage jobs, sales, finance and stock. Dark red, charcoal and white. Uses sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--red:#d71920;--bg:#f4f5f7;--card:#fff;--ink:#1f2227;--mute:#6b717c;--line:#e3e5ea;--soft:#fff0f0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--card:#1d2025;--ink:#f1f2f4;--mute:#9298a2;--line:#2e323a;--soft:#2a1a1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161a;--card:#1d2025;--ink:#f1f2f4;--mute:#9298a2;--line:#2e323a;--soft:#2a1a1b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#1f2227;z-index:20}
+.wm{position:fixed;z-index:0;pointer-events:none;right:-4vw;top:22vh;font:900 min(24vw,300px)/1 system-ui;letter-spacing:-.04em;color:var(--red);opacity:.045;filter:blur(4px);transform:rotate(-8deg);white-space:nowrap}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:#1f2227;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:900;font-size:19px;letter-spacing:.5px}.logo b{color:var(--red)}.logo small{font-weight:500;opacity:.6;margin-left:6px;font-size:11px}
+.sw{margin-left:auto;display:flex;gap:6px;align-items:center}
+.sw button,.sw select{background:#2c3037;color:#fff;border:1px solid #3a3f48;border-radius:9px;padding:7px 11px;font:600 13px inherit;cursor:pointer}
+.sw button.on{background:var(--red);border-color:var(--red)}
+.demo{background:var(--red);color:#fff;text-align:center;font-size:12px;padding:5px 10px}
+main{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(120deg,#1f2227 60%,#3a1215);color:#fff;border-radius:16px;padding:22px;margin-bottom:14px;animation:in .5s both}
+.hero h1{margin:0 0 6px;font-size:26px}.hero h1 em{color:var(--red);font-style:normal}.hero p{margin:0;opacity:.8;max-width:520px}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:.15s}
+.cat:hover{border-color:var(--red);transform:translateY(-2px)}.cat b{display:block}.cat small{color:var(--mute)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.04);margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:16px}
+label{display:block;font-size:12px;color:var(--mute);margin:9px 0 3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+.btn{border:0;background:var(--red);color:#fff;padding:10px 14px;border-radius:9px;font:700 14px inherit;cursor:pointer;width:100%;margin-top:12px}
+.btn.s{width:auto;margin:0;padding:5px 10px;font-size:12px}.btn.g{background:#1f2227}.btn.o{background:none;border:1px solid var(--line);color:var(--ink)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;background:var(--soft);color:var(--red);white-space:nowrap}
+.trk{display:flex;gap:3px;margin:8px 0}.trk i{flex:1;height:5px;border-radius:3px;background:var(--line)}.trk i.d{background:var(--red)}
+.ord{padding:10px 0;border-bottom:1px solid var(--line)}.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.kp{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:12px}
+.k{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:12px;padding:11px}.k small{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.4px}.k div{font-size:22px;font-weight:800}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mute);font-weight:600}
+td input{padding:5px;width:90px}.mute{color:var(--mute);font-size:13px}.hide{display:none}
+.log{font-size:12px;color:var(--mute);max-height:150px;overflow:auto}.log div{padding:3px 0;border-bottom:1px dashed var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:#1f2227;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.25s;z-index:30;font-size:13px;max-width:90vw}.toast.on{opacity:1;transform:translateX(-50%)}
+header{background:rgba(31,34,39,.75)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.gl{display:flex;gap:6px;overflow-x:auto;padding:8px;margin-bottom:12px;border-radius:14px;background:color-mix(in srgb,var(--card) 62%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:8}
+.gl button{flex:none;border:0;background:none;color:var(--mute);padding:7px 12px;border-radius:9px;font:600 13px inherit;cursor:pointer;transition:.15s}.gl button.on{background:var(--red);color:#fff}
+.pg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.pc{background:var(--bg);border-radius:12px;padding:10px}.dl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:8px}
+.btn:disabled{opacity:.3;cursor:default}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:10px 0;font-size:13px}.cg b,.cg span{padding:8px 0;border-radius:8px}.cg b{background:var(--bg);font-weight:600}.cg b.ev{background:var(--red);color:#fff}.cg span{color:var(--mute);font-size:11px}
+body{background:radial-gradient(900px 520px at 88% -8%,rgba(215,25,32,.28),transparent 60%),radial-gradient(700px 500px at -10% 45%,rgba(215,25,32,.12),transparent 60%),#0d0f12;background-attachment:fixed}
+.card,.k,.cat,.pc{background:rgba(255,255,255,.055);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 32px rgba(0,0,0,.35)}
+.dl{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.1)}
+input,select,textarea{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.hero{background:linear-gradient(120deg,rgba(31,34,39,.9) 55%,rgba(215,25,32,.35));border:1px solid rgba(255,255,255,.1)}
+.wm{opacity:.08;filter:blur(6px)}
+.k{border-left:3px solid var(--red)}
+.gl.hide{display:none}
+body.sd{--bg:#0e1013;--card:rgba(34,37,43,.62);--ink:#f2f3f5;--mute:#9aa0aa;--line:rgba(255,255,255,.09);--soft:rgba(215,25,32,.18);color-scheme:dark;background:radial-gradient(900px 520px at 88% -8%,rgba(215,25,32,.24),transparent 60%),radial-gradient(700px 500px at -10% 105%,rgba(215,25,32,.14),transparent 60%),#0e1013}
+.sd .card,.sd .k,.sd .pc,.sd .dl{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.sd .pc{background:rgba(255,255,255,.04)}.sd .dl{background:rgba(255,255,255,.06)}
+.sd .wm{opacity:.1;filter:blur(5px)}
+.sd tbody tr{transition:.15s}.sd tbody tr:hover{background:rgba(255,255,255,.04)}
+.sd .gl button:hover{color:var(--ink)}.sd .gl button.on{color:#fff;box-shadow:0 0 18px rgba(215,25,32,.55)}
+.sd .k{transition:.2s}.sd .k:hover{transform:translateY(-2px)}
+.sd #wsv>*,.sd .kp,.sd #jc{animation:in .4s both}
+.sk{height:110px;border-radius:14px;margin-bottom:12px;background:linear-gradient(90deg,var(--card),rgba(255,255,255,.09),var(--card));background-size:200% 100%;animation:sh 1s linear infinite}@keyframes sh{to{background-position:-200% 0}}
+.fl{stroke-dasharray:5 6;animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-22}}
+.pr{fill:none;stroke:#d71920;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pu 2s ease-out infinite}@keyframes pu{from{transform:scale(1);opacity:.7}to{transform:scale(1.8);opacity:0}}
+.nd circle{transition:.2s}.nd:hover circle{fill:#d71920}.nd:hover text{fill:#fff}
+@media(max-width:600px){.wm{font-size:40vw;right:-10vw;top:28vh}.hero2{padding:28px 14px 22px}.hero2 h1{font-size:clamp(22px,7vw,32px)}.card{padding:12px}.grid{grid-template-columns:minmax(0,1fr)}input[type=file]{font-size:12px;padding:8px}}
+@media(min-width:900px){body.sd main{max-width:1240px}#sv2{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 16px;align-items:start}#sv2>*{grid-column:2}#sv2>#wn{grid-column:1;grid-row:1/span 6;flex-direction:column;overflow:visible;top:calc(env(safe-area-inset-top,0px) + 66px)}#sv2>#wn button{text-align:left}#sv2.nn{grid-template-columns:1fr}#sv2.nn>*{grid-column:1}.wm{right:6vw;top:18vh}}
+.gl{border-radius:24px}.gl button{display:flex;align-items:center;gap:10px}
+.gl .nh{display:flex;align-items:center;gap:10px;padding:4px 6px;flex:none}.nl{width:34px;height:34px;border-radius:11px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;flex:none}.gl .nt b{font-size:13px;display:block}.gl .nt small{display:block;color:var(--mute);font-size:10px}
+.gl .tgl{margin-left:auto;border:1px solid var(--line);width:26px;height:26px;padding:0;border-radius:50%;justify-content:center;color:var(--ink)}
+.sc{font-size:10px;letter-spacing:1.2px;color:var(--mute);padding:10px 8px 2px;flex:none}.ic{width:18px;height:18px;flex:none}
+.sd .gl button.on{background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 20px rgba(215,25,32,.35)}.gl button.on .ic{color:#ff4a50}
+@media(max-width:899px){.gl .nh,.gl .sc{display:none}}
+@media(min-width:900px){.gl{max-height:calc(100vh - 96px);overflow-y:auto}#sv2:has(#wn.col){grid-template-columns:76px minmax(0,1fr)}.gl.col .nt,.gl.col .sc{display:none}.gl.col .nh{flex-direction:column}.gl.col .tgl{margin:0;transform:rotate(180deg)}.gl.col button{justify-content:center}}
+.mt{font:400 20px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.35em;text-align:center;padding:8px 0 0}
+.mc{cursor:pointer;margin:0;transition:.2s}.mc:hover{transform:translateY(-3px)}.mc small{letter-spacing:1.2px;font-weight:700}.mc div{font-weight:700;font-size:17px;margin-top:4px}
+.sd .dl{border-top:3px solid var(--c,var(--line));background:color-mix(in srgb,var(--c,#888) 18%,transparent)}
+button,input,select,textarea{font-family:inherit}button{font-size:13px;font-weight:600}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.logo{display:flex;align-items:center;gap:8px}.hl2{height:24px;width:auto;display:block}
+.btn,.btn.s{border-radius:999px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;font-size:12.5px}.btn.s{font-size:11px;padding:6px 12px}
+th{text-transform:uppercase;font-size:10.5px;letter-spacing:.07em}.card h3{font-weight:600;letter-spacing:.01em}
+.wm,.sd .wm{width:min(110vw,900px);height:min(40vw,330px);font-size:0;background:var(--logo) center/contain no-repeat;opacity:.1;filter:blur(3px);transform:rotate(-6deg);right:-3vw}
+@media(max-width:600px){.wm,.sd .wm{width:140vw;height:50vw;right:-20vw;top:30vh}}
+.hero2{position:relative;overflow:hidden;border-radius:22px;padding:34px 20px 28px;margin-bottom:14px;text-align:center;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.88)),radial-gradient(60% 90% at 12% 35%,#ffb300 0,transparent 55%),radial-gradient(50% 80% at 45% 15%,#e11d2a 0,transparent 60%),radial-gradient(50% 90% at 88% 35%,#a3189a 0,transparent 60%),#0b0c0f;animation:in .5s both}
+.hl{height:44px;width:auto;margin-bottom:16px}.hero2 h1{font-size:clamp(22px,5.6vw,38px);line-height:1.15;margin:0 0 10px;font-weight:700}.hero2 h1 em{font-style:normal;color:#ff3b43}.hero2 p{max-width:520px;margin:0 auto 18px;opacity:.85}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pl{border:0;border-radius:999px;padding:12px 22px;font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.pl.w{background:#fff;color:#111}.pl.k{background:#000;color:#fff;border:1px solid #333}
+.cats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:14px}
+.sc2{background:linear-gradient(180deg,#a80a10,#d6161d);color:#fff;border-radius:20px;padding:22px 16px;text-align:center;transition:.2s}.sc2:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(215,25,32,.35)}
+.sc2 svg{width:40px;height:40px}.sc2 h4{margin:10px 0 4px;font-size:17px;letter-spacing:.03em;text-transform:uppercase;font-weight:600}.sc2 p{margin:0 0 14px;opacity:.85;font-size:13px}.sc2 .pl{background:#000;color:#fff;font-size:11px;padding:10px 16px}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:16px;position:relative;z-index:1}
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand"><img src="https://copystar.co.za/wp-content/uploads/2024/04/icon-e1746774315341-300x65.png" alt="CopyStar logo"><span>ELHAM <b>OS</b></span></div>
-      <div class="workspace-label">WORKSPACE</div>
-      <button class="nav-item active" data-view="overview"><span>◫</span> Overview</button>
-      <button class="nav-item" data-view="orders"><span>▤</span> Enquiries & orders <i id="order-count">0</i></button>
-      <button class="nav-item" data-view="customers"><span>♙</span> Customers</button>
-      <button class="nav-item" data-view="quotations"><span>▧</span> Quotations</button>
-      <button class="nav-item" data-view="production"><span>⚙</span> Production</button>
-      <div class="workspace-label extra-label">BUSINESS CONTROL</div>
-      <button class="nav-item" data-view="owner"><span>◆</span> Owner dashboard</button>
-      <button class="nav-item" data-view="manager"><span>▦</span> Manager workspace</button>
-      <button class="nav-item" data-view="team"><span>♙</span> Team & access</button>
-      <button class="nav-item" data-view="inventory"><span>▣</span> Inventory</button>
-      <button class="nav-item" data-view="equipment"><span>▤</span> Equipment</button>
-      <button class="nav-item" data-view="finance"><span>＄</span> Finance</button>
-      <button class="nav-item" data-view="reports"><span>▥</span> Reports</button>
-      <button class="nav-item" data-view="pipeline"><span>⇢</span> Sales pipeline</button>
-      <button class="nav-item" data-view="marketing"><span>◉</span> Marketing</button>
-      <button class="nav-item" data-view="schedule"><span>▦</span> Schedule</button>
-      <button class="nav-item" data-view="intelligence"><span>⌁</span> Intelligence</button>
-      <button class="nav-item" data-view="knowledge"><span>▤</span> Knowledge base</button>
-      <button class="nav-item" data-view="assistant"><span>✦</span> AI assistant</button>
-      <div class="sidebar-bottom"><div class="online-dot"></div><div><b>Workspace ready</b><small>ELHAM CopyStar OS</small></div></div>
-    </aside>
-    <main class="main">
-      <header class="topbar"><div><div class="eyebrow">COPYSTAR BUSINESS OPERATIONS</div><h1 id="page-title">Overview</h1></div><div class="top-actions"><button class="switch-btn" id="portal-switch">Customer portal ↗</button><select id="role-preview" class="role-preview" aria-label="Preview dashboard role"><option value="owner">Owner dashboard</option><option value="administrator">Administrator</option><option value="branchManager">Branch Manager</option><option value="productionManager">Production Manager</option><option value="designer">Designer</option><option value="printingTechnician">Printing Technician</option><option value="customerService">Customer Service</option><option value="cashier">Cashier</option><option value="deliveryPersonnel">Delivery Personnel</option></select><div class="avatar">CS</div></div></header>
-      <div class="demo-banner">DEMONSTRATION ENVIRONMENT · SAMPLE DATA ONLY · NOT CONNECTED TO LIVE COPYSTAR SYSTEMS</div>
-      <section id="staff-view">
-        <div class="welcome-row"><div><h2>Good day, CopyStar team.</h2><p>Your customer requests and business operations at a glance.</p></div><button class="primary-btn" id="new-order-btn">＋ New order</button></div>
-        <section class="company-map panel" id="company-map">
-          <div class="map-heading"><div><div class="eyebrow">THE CONNECTED WORKSPACE</div><h3>CopyStar company map</h3><p>One view of how every part of the business connects.</p></div><span class="live-label"><i></i> SYSTEM OVERVIEW</span></div>
-          <div class="map-hub"><span class="hub-mark">CS</span><div><b>CopyStar OS</b><small>Shared operational core · One connected business</small></div><span class="hub-state">CORE WORKSPACE</span></div>
-          <div class="map-grid">
-            <button class="map-node node-sales" data-view="pipeline"><span class="node-index">01</span><span class="node-title">Sales & deals</span><small>Enquiries · Quotes · Follow-ups</small><b>Open pipeline ↗</b></button>
-            <button class="map-node node-customers" data-view="customers"><span class="node-index">02</span><span class="node-title">Customers</span><small>Profiles · History · Requests</small><b>Customer desk ↗</b></button>
-            <button class="map-node node-operations" data-view="production"><span class="node-index">03</span><span class="node-title">Operations</span><small>Jobs · Production · Equipment</small><b>Operations ↗</b></button>
-            <button class="map-node node-backoffice" data-view="finance"><span class="node-index">04</span><span class="node-title">Back office</span><small>Invoices · Payments · Finance</small><b>Finance desk ↗</b></button>
-            <button class="map-node node-intelligence" data-view="intelligence"><span class="node-index">05</span><span class="node-title">Intelligence</span><small>Performance · Insights · Exceptions</small><b>View insights ↗</b></button>
-            <button class="map-node node-knowledge" data-view="knowledge"><span class="node-index">06</span><span class="node-title">Knowledge base</span><small>Processes · Guides · Documents</small><b>Open library ↗</b></button>
-          </div>
-          <div class="map-foot"><span>BUILT FOR COPYSTAR OPERATIONS</span><span>Connected modules · Role-aware workspaces</span></div>
-        </section>
-        <div class="metric-grid">
-          <article class="metric"><span>OPEN REQUESTS</span><strong id="metric-open">0</strong><small>Awaiting fulfilment</small></article>
-          <article class="metric"><span>QUOTES TO REVIEW</span><strong id="metric-quotes">0</strong><small>Pending customer response</small></article>
-          <article class="metric"><span>IN PRODUCTION</span><strong id="metric-production">0</strong><small>Currently being processed</small></article>
-          <article class="metric"><span>COMPLETED</span><strong id="metric-completed">0</strong><small>Ready for collection / delivery</small></article>
-        </div>
-        <div class="content-grid">
-          <section class="panel large-panel"><div class="panel-heading"><div><h3 id="table-heading">Recent customer requests</h3><p>Review enquiries, prepare quotations and coordinate fulfilment.</p></div><button class="text-btn" data-view="orders">View all →</button></div>
-            <div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>REQUEST</th><th>STATUS</th><th>DATE</th><th></th></tr></thead><tbody id="orders-body"><tr><td colspan="6" class="empty">No orders yet. Submit a test order from the customer portal.</td></tr></tbody></table></div>
-          </section>
-          <section class="panel activity-panel"><div class="panel-heading"><div><h3>Workflow</h3><p>How a customer request moves.</p></div></div><div class="workflow"><div class="step"><b>01</b><div><strong>Enquiry submitted</strong><small>Customer shares their requirements.</small></div></div><div class="step"><b>02</b><div><strong>Staff review</strong><small>Relevant team reviews the request.</small></div></div><div class="step"><b>03</b><div><strong>Quotation sent</strong><small>Customer reviews the proposal.</small></div></div><div class="step"><b>04</b><div><strong>Delivery & handover</strong><small>Payment and fulfilment follow approval.</small></div></div></div></section>
-        </div>
-        <section class="panel secondary-panel" id="detail-panel"><div class="panel-heading"><div><h3>Operations workspace</h3><p>Choose a section from the left navigation to manage your workflow.</p></div></div><div class="quick-grid"><div class="quick-card"><span>▤</span><b>Order management</b><small>Review incoming customer requests.</small></div><div class="quick-card"><span>▧</span><b>Quotation desk</b><small>Prepare and follow up quotations.</small></div><div class="quick-card"><span>⚙</span><b>Production queue</b><small>Track approved jobs and quality checks.</small></div></div></section>
-        <section id="module-content" class="panel hidden" aria-live="polite"></section>
-      </section>
-      <section id="customer-view" class="hidden">
-        <div class="customer-hero"><div class="eyebrow">COPYSTAR CUSTOMER PORTAL</div><h2 class="customer-hero-title">Business solutions.<br><em class="rotating-word" aria-live="polite">Made simple.</em></h2><p>Tell us what your business needs. The right CopyStar team will review your enquiry and contact you with the next steps.</p><div class="hero-tags"><span>Print & office equipment</span><span>IT & visual solutions</span><span>Energy & voice</span></div></div>
-        <div class="customer-grid"><section class="panel form-panel"><div class="panel-heading"><div><h3>Request a CopyStar quotation</h3><p>Choose a solution and tell us a little about your requirements.</p></div><span class="required-note">* Required</span></div>
-          <form id="order-form"><div class="form-grid"><label>Full name *<input name="name" required placeholder="Your name"></label><label>Email address *<input name="email" type="email" required placeholder="you@example.com"></label><label>Phone number<input name="phone" type="tel" placeholder="+27"></label><label>Company / organisation<input name="company" placeholder="Company name (optional)"></label><label>Service or solution *<select name="service" required><option value="">Choose a CopyStar solution</option><option>Printers & multifunction devices</option><option>IT solutions & cloud services</option><option>Visual solutions</option><option>Voice & PABX solutions</option><option>Energy & solar solutions</option><option>Printing & document services</option><option>Printer service & maintenance</option><option>Other enquiry</option></select></label><label>Product / solution of interest<input name="product" placeholder="Model, equipment or solution (if known)"></label><label>Number of devices / units<input name="quantity" type="number" min="1" placeholder="If applicable"></label><label>Business location<input name="location" placeholder="Suburb / site location"></label><label class="full">Project details<textarea name="notes" rows="4" placeholder="Tell us what you need, your business requirements, site details or preferred timeline..."></textarea></label><label class="full">Supporting files link (optional)<input name="file" type="url" placeholder="Paste a Google Drive / OneDrive link to relevant documents"><small>For this preview, links are recorded as text only.</small></label><label class="full">Artwork / supporting documents<input name="attachments" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx"><small>File selection preview only. Files are not uploaded or stored.</small></label></div><button class="primary-btn submit-btn" type="submit">Send enquiry →</button><p class="form-footnote">No payment is taken at this stage. CopyStar will review your enquiry and contact you.</p></form>
-        </section><aside class="panel help-panel"><h3>What happens next?</h3><div class="help-step"><b>1</b><p><strong>Send your request</strong><small>Share your business requirements.</small></p></div><div class="help-step"><b>2</b><p><strong>We review it</strong><small>The relevant team reviews your requirements.</small></p></div><div class="help-step"><b>3</b><p><strong>Receive your quote</strong><small>Receive a response and quotation where applicable.</small></p></div><div class="help-step"><b>4</b><p><strong>We get to work</strong><small>Next steps are agreed with you before work begins.</small></p></div><div class="contact-card"><small>NEED HELP?</small><strong>(010) 442 8950</strong><span>sales@copystar.co.za</span><span>460 Ontdekkers Rd, Florida Park, Roodepoort</span></div></aside></div>
-      </section>
-      <section id="role-workspace" class="hidden"></section>
-      <section id="module-workspace" class="hidden"></section>
-      <footer>ELHAM CopyStar OS <span>•</span> Built by ELHAM Studios</footer>
-    </main>
-  </div>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="app.js"></script>
-</body></html>
+<div class="wm" role="presentation"></div>
+<header>
+<div class="logo"><img class="hl2" data-l alt="Copystar"><small>OS</small></div>
+<div class="sw"><button id="bc" class="on">Customer</button><button id="bs">Staff</button><select id="rl" class="hide" aria-label="Staff role"></select></div>
+</header>
+<div class="demo">DEMO MODE · Sample data only · No live database, email, file upload or payment processing</div>
+<main>
+<section id="cv">
+<div class="hero2"><img class="hl" data-l alt="Copystar"><h1>TRUSTED RELIABLE <em>INNOVATIVE SOLUTIONS</em></h1><p>Print, IT, energy and voice solutions from Copystar (Pty) Ltd, established in 1989.</p>
+<div class="cta"><button class="pl w" onclick="jump('rq')">Get a quote now</button><button class="pl k" onclick="jump('mo')">Track my orders</button></div></div>
+<div class="cats" id="cats"></div>
+<div class="grid">
+<div class="card" id="rq"><h3>Request a quotation</h3>
+<label for="cn">Your name / company</label><input id="cn" autocomplete="organization" placeholder="Company or contact name" value="Demo Customer">
+<label for="ce">Email address</label><input id="ce" type="email" autocomplete="email" placeholder="name@company.co.za">
+<label for="cp">Contact number</label><input id="cp" type="tel" autocomplete="tel" placeholder="+27 ...">
+<label for="sv">Service</label><select id="sv"></select>
+<div id="pf"><label for="br">Preferred brand</label><select id="br"><option>Kyocera</option><option>Sharp</option><option>No preference</option></select>
+<label for="ps">Paper size</label><select id="ps"><option>A4</option><option>A3</option><option>A4 and A3</option></select>
+<label for="pm">Pages per month</label><input id="pm" type="number" min="1" value="5000">
+<label for="su">Support</label><select id="su"><option>Self-managed</option><option>Maintenance</option><option>Full care</option></select></div>
+<label for="up">Attach a brief or artwork (demo preview only)</label><input id="up" type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.ppt,.pptx">
+<p class="mute" id="upnote">Files are not uploaded or stored by this standalone demo.</p>
+<label for="nt">Notes</label><textarea id="nt" rows="2"></textarea>
+<button class="btn" id="sb">Submit request</button></div>
+<div class="card" id="mo"><h3>My orders</h3><p class="mute">This preview shows requests created in this browser session only. Customer accounts and cross-device tracking are not connected.</p><div id="mine" class="mute"></div></div>
+</div>
+<div class="card"><h3>Visit or contact Copystar</h3><p class="mute" style="margin:0">460 Ontdekkers Rd, Florida Park, Roodepoort, 1709<br>(010) 442 8950 · sales@copystar.co.za · Mon–Fri 9:00–17:00</p></div>
+</section>
+<section id="sv2" class="hide">
+<nav class="gl hide" id="wn" aria-label="Workspaces"></nav><div id="wsv" class="hide"></div>
+<div class="kp" id="kp"></div>
+<div class="card" id="jc"><div class="row"><h3 id="tt">Jobs</h3><span class="mute" id="who"></span></div><div class="wrap"><table><thead><tr><th>Job</th><th>Customer</th><th>Branch</th><th>Total</th><th>Stage</th><th>Action</th></tr></thead><tbody id="ob"></tbody></table></div></div>
+<div id="ex"></div>
+</section>
+</main>
+<footer>ELHAM CopyStar OS · Powered by ELHAM Studios</footer>
+<div class="toast" id="ts" role="status"></div>
+<script>
+var $=function(i){return document.getElementById(i)},R=function(n){return "R"+Number(n).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2})};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var ST=["Request submitted","Under review","Quotation prepared","Awaiting approval","Approved","Artwork preparation","Production","Quality checking","Ready for collection","Out for delivery","Completed"];
+var CATS=[["Printer solutions","Kyocera and Sharp, A4 and A3","View printers"],["Visual solutions","Explore the range","Explore visual solutions"],["PABX & voice","Business voice systems","Get a PABX quote"],["Energy solutions","Energy and solar","Ask about energy solutions"]];
+var POS=["Administrator","Branch Manager","Production Manager","Designer","Printing Technician","Customer Service","Cashier","Delivery Personnel"];
+var KEY=["administrator","branchManager","productionManager","designer","printingTechnician","customerService","cashier","deliveryPersonnel"];
+var BR=["Florida Park","Sample Branch"];
+var orders=[
+{id:"CS-1041",c:"Ndlovu Attorneys",job:"2 × Kyocera A3 colour MFP",b:"Florida Park",tot:84500,st:6,paid:1},
+{id:"CS-1042",c:"Greenfield Logistics",job:"Sharp A4 mono fleet, 6 devices",b:"Florida Park",tot:46200,st:4,paid:0},
+{id:"CS-1043",c:"Roodepoort Dental",job:"PABX system, 12 extensions",b:"Sample Branch",tot:28900,st:8,paid:1},
+{id:"CS-1044",c:"Horizon Schools",job:"Cost savings analysis",b:"Florida Park",tot:0,st:1,paid:0},
+{id:"CS-1045",c:"Mokoena Trading",job:"Maintenance contract renewal",b:"Sample Branch",tot:6500,st:9,paid:1},
+{id:"CS-1046",c:"Demo Customer",job:"Kyocera A4 colour MFP",b:"Florida Park",tot:18900,st:3,paid:0}];
+var next=1047,log=["Sample data loaded"],invs=[{e:"lerato@example.com",p:"Designer",b:"Florida Park",s:"Pending"}],me="Demo Customer",role="owner";
+// who may advance an order from each stage
+var ACT={0:[["customerService","administrator"],"Start review"],4:[["designer"],"Start artwork"],5:[["designer"],"Send to production"],6:[["productionManager","printingTechnician"],"Move to QC"],7:[["productionManager"],"Pass QC"],8:[["deliveryPersonnel"],"Out for delivery"],9:[["deliveryPersonnel"],"Confirm handover"]};
+var VIEW={
+owner:{t:"Owner dashboard",f:function(){return 1}},
+administrator:{t:"Administrator",f:function(){return 1}},
+branchManager:{t:"Branch Manager · Florida Park",f:function(o){return o.b=="Florida Park"}},
+productionManager:{t:"Production Manager",f:function(o){return o.st>=4&&o.st<=7}},
+designer:{t:"Designer workspace",f:function(o){return o.st==4||o.st==5}},
+printingTechnician:{t:"Printing Technician",f:function(o){return o.st==6||o.st==7}},
+customerService:{t:"Customer Service",f:function(o){return o.st<=3}},
+cashier:{t:"Cashier",f:function(o){return o.st>=4}},
+deliveryPersonnel:{t:"Delivery Personnel",f:function(o){return o.st==8||o.st==9}}};
+function toast(m){var t=$("ts");t.textContent=m;t.classList.add("on");clearTimeout(window.tt);window.tt=setTimeout(function(){t.classList.remove("on")},2800)}
+function add(m){log.unshift(new Date().toLocaleTimeString("en-ZA",{hour:"2-digit",minute:"2-digit"})+" · "+m)}
+$("rl").innerHTML='<option value="owner">Owner</option>'+KEY.map(function(k,i){return '<option value="'+k+'">'+POS[i]+'</option>'}).join("");
+$("sb").onclick=function(){var s=+$("sv").value,customer=$("cn").value.trim(),email=$("ce").value.trim(),phone=$("cp").value.trim();if(!customer){toast("Enter your name or company");$("cn").focus();return}if(email&&!/^\\S+@\\S+\\.\\S+$/.test(email)){toast("Enter a valid email address");$("ce").focus();return}var job=CATS[s][0]+" enquiry";if(s==0)job=$("br").value+" "+$("ps").value+" solution, "+(+$("pm").value||0).toLocaleString("en-ZA")+" pages/month, "+$("su").value;var note=$("nt").value.trim();var file=$("up").files&&$("up").files[0];if(file)note+=(note?" · ":"")+"Attachment selected: "+file.name+" (not uploaded in demo)";orders.unshift({id:"CS-"+next++,c:customer,contact:email,phone:phone,job:job,note:note,b:"Florida Park",tot:0,st:0,paid:0});me=customer;add("New request from "+customer);$("nt").value="";$("up").value="";draw();toast("Demo request created. No email or backend submission occurred.")};
+function can(o){var a=ACT[o.st];return role=="owner"||(a&&a[0].indexOf(role)>-1)}
+function adv(id){var o=orders.find(function(x){return x.id==id});if(!o||!can(o))return;o.st++;add(ST[o.st]+" · "+o.id);draw()}
+function quote(id){var o=orders.find(function(x){return x.id==id}),v=parseFloat($("q"+id).value);if(!(v>0)){toast("Enter a quote amount");return}o.tot=v;o.st=3;add("Quotation sent · "+id+" "+R(v));draw()}
+function approve(id){var o=orders.find(function(x){return x.id==id});o.st=4;add("Customer approved "+id);draw();toast("Quote approved")}
+function pay(id){var o=orders.find(function(x){return x.id==id});o.paid=o.paid?0:1;add("Payment "+(o.paid?"recorded":"reversed")+" · "+id);draw()}
+function act(o){
+if(o.st==1&&(role=="owner"||role=="customerService"||role=="branchManager"))return '<input id="q'+o.id+'" type="number" placeholder="Quote R"> <button class="btn s" onclick="quote(\''+o.id+'\')">Send quote</button>';
+if(role=="cashier"&&o.st>=4)return '<button class="btn s '+(o.paid?"o":"")+'" onclick="pay(\''+o.id+'\')">'+(o.paid?"Paid ✓ (undo)":"Record payment")+'</button>';
+if(can(o)&&ACT[o.st])return '<button class="btn s" onclick="adv(\''+o.id+'\')">'+ACT[o.st][1]+'</button>';
+return '<span class="mute">'+(o.st==3?"Awaiting customer":o.st==10?"Done":"—")+'</span>'}
+function draw(){
+var m=orders.filter(function(o){return o.c==me});
+$("mine").innerHTML=m.length?m.map(function(o){return '<div class="ord"><div class="row"><b>'+o.id+' · '+esc(o.job)+'</b><span class="pill">'+ST[o.st]+'</span></div><div class="trk">'+ST.map(function(_,k){return '<i class="'+(k<=o.st?"d":"")+'"></i>'}).join("")+'</div><div class="row"><span class="mute">Stage '+(o.st+1)+' of 11'+(o.tot?" · "+R(o.tot):"")+(o.paid?" · Paid":"")+'</span>'+(o.st==3?'<button class="btn s" onclick="approve(\''+o.id+'\')">Approve quote</button>':"")+'</div></div>'}).join(""):"No orders yet.";
+var v=VIEW[role],rows=orders.filter(v.f),all=orders;
+$("tt").textContent=v.t;$("who").textContent="Role view · permissions are enforced in the UI only in this demo";
+$("ob").innerHTML=rows.map(function(o){return '<tr><td><b>'+o.id+'</b><br><span class="mute">'+esc(o.job)+'</span></td><td>'+esc(o.c)+(o.contact?'<br><span class="mute">'+esc(o.contact)+'</span>':"")+'</td><td>'+o.b+'</td><td>'+(o.tot?R(o.tot):"—")+(role=="cashier"||role=="owner"?'<br><span class="mute">'+(o.paid?"Paid":"Unpaid")+'</span>':"")+'</td><td><span class="pill">'+ST[o.st]+'</span></td><td>'+act(o)+'</td></tr>'}).join("")||'<tr><td colspan="6" class="mute">Nothing in your queue.</td></tr>';
+var n=function(f){return rows.filter(f).length},rev=0,out=0;all.forEach(function(o){if(o.paid)rev+=o.tot;else if(o.st>=4)out+=o.tot});
+var K={owner:[["Total orders",all.length],["Revenue (paid)",R(rev)],["Outstanding",R(out)],["Active jobs",all.filter(function(o){return o.st>=4&&o.st<10}).length]],
+administrator:[["Open records",all.length],["Customers",new Set(all.map(function(o){return o.c})).size],["Pending review",all.filter(function(o){return o.st==0}).length],["Pending invites",invs.length]],
+branchManager:[["Branch orders",rows.length],["Awaiting quote",n(function(o){return o.st<=1})],["In production",n(function(o){return o.st>=5&&o.st<=7})],["Out for delivery",n(function(o){return o.st==9})]],
+productionManager:[["In queue",rows.length],["Production",n(function(o){return o.st==6})],["QC pending",n(function(o){return o.st==7})],["Artwork stage",n(function(o){return o.st==5})]],
+designer:[["Briefs to start",n(function(o){return o.st==4})],["In progress",n(function(o){return o.st==5})],["Ready for print",all.filter(function(o){return o.st>=6}).length],["Revisions",0]],
+printingTechnician:[["Assigned",rows.length],["Printing",n(function(o){return o.st==6})],["Awaiting QC",n(function(o){return o.st==7})],["Equipment issues",1]],
+customerService:[["New enquiries",n(function(o){return o.st==0})],["Needs quote",n(function(o){return o.st==1})],["Awaiting customer",n(function(o){return o.st==3})],["Resolved",all.filter(function(o){return o.st==10}).length]],
+cashier:[["To collect",R(out)],["Paid today",R(rev)],["Unpaid orders",n(function(o){return !o.paid})],["Cash-up","Open"]],
+deliveryPersonnel:[["Ready to dispatch",n(function(o){return o.st==8})],["Out for delivery",n(function(o){return o.st==9})],["Completed",all.filter(function(o){return o.st==10}).length],["Collections",n(function(o){return o.st==8})]]}[role];
+$("kp").innerHTML=K.map(function(k){return '<div class="k"><small>'+k[0]+'</small><div>'+k[1]+'</div></div>'}).join("");
+var x="";
+if(role=="owner"){
+x+='<div class="grid"><div class="card"><h3>Invite an employee</h3><label>Email</label><input id="ie" type="email" placeholder="name@example.com"><label>Position (8 fixed)</label><select id="ip">'+POS.map(function(p){return "<option>"+p+"</option>"}).join("")+'</select><label>Branch</label><select id="ib">'+BR.map(function(b){return "<option>"+b+"</option>"}).join("")+'</select><button class="btn" onclick="inv()">Create invitation</button><p class="mute">Demo: no email is sent and no secure token is issued yet.</p></div>';
+x+='<div class="card"><h3>Invitations</h3><div class="wrap"><table><tbody>'+invs.map(function(v,i){return '<tr><td>'+esc(v.e)+'<br><span class="mute">'+v.p+' · '+v.b+'</span></td><td><span class="pill">'+v.s+'</span></td><td>'+(v.s=="Pending"?'<button class="btn s o" onclick="rv('+i+')">Revoke</button>':"")+'</td></tr>'}).join("")+'</tbody></table></div></div></div>';
+x+='<div class="grid"><div class="card"><h3>Branch performance</h3>'+BR.map(function(b){var bo=all.filter(function(o){return o.b==b}),r=0;bo.forEach(function(o){if(o.paid)r+=o.tot});return '<div class="row ord"><b>'+b+'</b><span>'+bo.length+' orders · '+R(r)+'</span></div>'}).join("")+'</div>';
+x+='<div class="card"><h3>Audit log</h3><div class="log">'+log.slice(0,12).map(function(l){return "<div>"+esc(l)+"</div>"}).join("")+'</div></div></div>'}
+if(role=="branchManager")x+='<div class="card"><h3>Branch team (sample)</h3><div class="row ord"><span>Production Manager</span><span class="mute">Florida Park</span></div><div class="row ord"><span>Designer</span><span class="mute">Florida Park</span></div><div class="row ord"><span>Customer Service</span><span class="mute">Florida Park</span></div></div>';
+if(role=="administrator")x+='<div class="card"><h3>Customer records</h3>'+Array.from(new Set(all.map(function(o){return o.c}))).map(function(c){return '<div class="row ord"><b>'+esc(c)+'</b><span class="mute">'+all.filter(function(o){return o.c==c}).length+' order(s)</span></div>'}).join("")+'</div>';
+if(role=="printingTechnician")x+='<div class="card"><h3>Equipment (sample)</h3><div class="row ord"><span>Konica C300i</span><span class="pill">OK</span></div><div class="row ord"><span>Ricoh Pro C5300</span><span class="pill">Report issue: drum due</span></div></div>';
+if(role=="cashier")x+='<div class="card"><h3>Daily cash-up</h3><p class="mute">Recorded payments today: '+R(rev)+'. Receipts and PDF documents are not built in this demo.</p></div>';
+if(role=="productionManager")x+=C("Production control",'<p class="mute">Review jobs in the production queue, confirm capacity, and move each job through production and quality control using the job actions above.</p><div class="row ord"><b>Production queue</b><span class="pill">'+all.filter(function(o){return o.st>=5&&o.st<=7}).length+' active</span></div><div class="row ord"><b>Awaiting quality check</b><span class="pill">'+all.filter(function(o){return o.st==7}).length+'</span></div>');
+if(role=="designer")x+=C("Artwork desk",'<p class="mute">Check the customer brief, confirm artwork requirements, and prepare approved artwork before releasing a job to production.</p><div class="row ord"><b>Awaiting artwork</b><span class="pill">'+all.filter(function(o){return o.st==4}).length+'</span></div><div class="row ord"><b>Artwork in progress</b><span class="pill">'+all.filter(function(o){return o.st==5}).length+'</span></div>');
+if(role=="printingTechnician")x+=C("Machine operations",'<p class="mute">Work from assigned production jobs. Record machine faults in the equipment panel and notify the Production Manager before a machine is returned to service.</p><div class="row ord"><b>Jobs at print / QC</b><span class="pill">'+rows.length+'</span></div>');
+if(role=="customerService")x+=C("Enquiry desk",'<p class="mute">Review new customer requests, verify the brief and contact details, prepare quotations, and follow up on quotes awaiting customer approval.</p><div class="row ord"><b>New requests</b><span class="pill">'+all.filter(function(o){return o.st==0}).length+'</span></div><div class="row ord"><b>Quotes awaiting approval</b><span class="pill">'+all.filter(function(o){return o.st==3}).length+'</span></div>');
+if(role=="cashier")x+=C("Receivables desk",'<p class="mute">Record payments only after confirming the payment against the company’s actual bank or point-of-sale records. This demo does not process payments or issue receipts.</p><div class="row ord"><b>Unpaid approved orders</b><span class="pill">'+all.filter(function(o){return o.st>=4&&!o.paid}).length+'</span></div>');
+if(role=="deliveryPersonnel")x+=C("Dispatch desk",'<p class="mute">Confirm collection or delivery handover only after checking the job reference and recipient. Update the job using the action in the queue.</p><div class="row ord"><b>Ready for collection</b><span class="pill">'+all.filter(function(o){return o.st==8}).length+'</span></div><div class="row ord"><b>Out for delivery</b><span class="pill">'+all.filter(function(o){return o.st==9}).length+'</span></div>');
+if(role=="administrator")x+=C("Administration controls",'<p class="mute">Maintain customer records, monitor invitations and support access administration. Real account creation, password management and permission enforcement require the production backend.</p>');
+$("ex").innerHTML=x}
+function inv(){var e=$("ie").value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){toast("Enter a valid email");return}invs.unshift({e:e,p:$("ip").value,b:$("ib").value,s:"Pending"});add("Invitation created · "+e);draw()}
+function rv(i){invs[i].s="Revoked";add("Invitation revoked · "+invs[i].e);draw()}
+function mode(c){$("cv").classList.toggle("hide",!c);$("sv2").classList.toggle("hide",c);$("rl").classList.toggle("hide",c);$("bc").classList.toggle("on",c);$("bs").classList.toggle("on",!c);document.querySelector(".wm").style.display=c?"none":"block";document.body.classList.toggle("sd",!c)}
+$("bc").onclick=function(){mode(true)};$("bs").onclick=function(){mode(false)};$("rl").onchange=function(){role=this.value;draw()};
+mode(true);draw();
+var ws="home",cal=new Date(2026,11,1),V={};
+var WS=[["home","Command centre"],["map","Company map"],["pipe","Sales"],["cust","Customers"],["cal","Calendar"],["inv","Inventory"],["eq","Equipment"],["fin","Finance"],["mkt","Marketing"],["kb","Knowledge"],["rep","Reports"],["ai","AI assistant"]];
+var DS=["Lead","Quoted","Negotiation","Won"],CS=["Planned","Active","Done"];
+var deals=[{n:"A3 colour MFP lease",c:"Ndlovu Attorneys",v:84500,s:0},{n:"Solar backup quote",c:"Mokoena Trading",v:95000,s:1},{n:"Fleet refresh, 6 devices",c:"Greenfield Logistics",v:46200,s:2},{n:"Office PABX upgrade",c:"Roodepoort Dental",v:28900,s:3}];
+var evs=[{d:"2026-12-22",t:"Site visit: Greenfield Logistics",k:"Site visit"},{d:"2026-12-23",t:"Installation: Kyocera A3, Ndlovu Attorneys",k:"Installation"},{d:"2026-12-29",t:"Follow-up: solar backup quote",k:"Follow-up"}];
+var stock=[{n:"Kyocera toner kits",q:18,m:10},{n:"Sharp toner cartridges",q:7,m:8},{n:"Drum units",q:4,m:5},{n:"Fuser units",q:6,m:3},{n:"A4 paper (reams)",q:40,m:20}];
+var eqp=[{n:"Kyocera TASKalfa 5054ci (demo unit)",l:"Florida Park",f:0},{n:"Sharp MX-2651 (demo unit)",l:"Florida Park",f:1},{n:"Sharp BP-20M24 (loan unit)",l:"Sample Branch",f:0}];
+var exps=[{n:"Paper supplier",a:3200},{n:"Toner order",a:2750}];
+var camps=[{n:"Cost savings analysis offer",ch:"Email",s:1},{n:"Year-end printer service",ch:"WhatsApp",s:0}];
+var kb=[{t:"Opening a new job card",b:"Capture the customer, specs and deadline, then request a quotation."},{t:"Printer jam checklist",b:"Open the tray, clear the path, run a test print, and log a fault if it repeats."}];
+var IC={home:"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",map:"M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 3v5M12 16v5M3 12h5M16 12h5",pipe:"M3 4h18l-7 8v7l-4 2v-9z",cust:"M16 8a4 4 0 1 0-8 0a4 4 0 0 0 8 0M4 21a8 8 0 0 1 16 0",cal:"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",inv:"M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10",eq:"M6 9V3h12v6M6 17H4v-8h16v8h-2M7 14h10v7H7z",fin:"M12 3v18M16 7h-6a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8",mkt:"M3 11v3l12 5V6zM15 9a3 3 0 0 1 0 6",kb:"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7",rep:"M5 20v-8M12 20V5M19 20v-11",phone:"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z",sun:"M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",monitor:"M3 4h18v12H3zM8 20h8M12 16v4",ai:"M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"},colp=false;
+function ico(k){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+IC[k]+'"/></svg>'}
+function tg(){colp=!colp;$("wn").classList.toggle("col",colp)}
+function navHtml(){var h='<div class="nh"><span class="nl">C</span><span class="nt"><b>CopyStar OS</b><small>'+(role=="owner"?"Owner":"Administrator")+' workspace</small></span><button class="tgl" onclick="tg()" aria-label="Collapse menu">‹</button></div>';
+WS.forEach(function(w,i){if(i==0)h+='<div class="sc">MAIN</div>';if(i==2)h+='<div class="sc">WORKSPACE</div>';h+='<button class="'+(w[0]==ws?"on":"")+'" title="'+w[1]+'" onclick="go(\''+w[0]+'\')">'+ico(w[0])+'<span class="nt">'+w[1]+'</span></button>'});return h}
+var C=function(t,b){return '<div class="card"><h3>'+t+'</h3>'+b+'</div>'};
+function go(w){ws=w;if(w!="home"){$("wsv").classList.remove("hide");$("wsv").innerHTML='<div class="sk"></div><div class="sk"></div>'}setTimeout(draw,200)}
+function wsdraw(){var st=role=="owner"||role=="administrator";if(!st)ws="home";$("wn").classList.toggle("hide",!st);$("sv2").classList.toggle("nn",!st);
+$("wn").innerHTML=navHtml();
+var h=ws=="home";["kp","jc","ex"].forEach(function(i){$(i).classList.toggle("hide",!h)});$("wsv").classList.toggle("hide",h);if(!h)$("wsv").innerHTML=V[ws]()}
+V.map=function(){var N=[["Sales","pipe"],["Deals","pipe"],["Marketing","mkt"],["Customers","cust"],["Operations","cal"],["Production","home"],["Back Office","inv"],["Finance","fin"],["Intelligence","rep"],["Knowledge","kb"]];
+var p=N.map(function(n,i){var a=i/10*6.2832-1.5708;return[200+140*Math.cos(a),200+140*Math.sin(a)]}),s='<svg viewBox="0 0 400 400" style="width:100%;max-width:520px;display:block;margin:auto">';
+p.forEach(function(q){s+='<line x1="200" y1="200" x2="'+q[0]+'" y2="'+q[1]+'" stroke="#d71920" stroke-opacity=".5" class="fl"/>'});
+s+='<circle class="pr" cx="200" cy="200" r="44"/><circle cx="200" cy="200" r="44" fill="#d71920"/><text x="200" y="198" fill="#fff" text-anchor="middle" font-size="12" font-weight="800">COPYSTAR</text><text x="200" y="213" fill="#fff" text-anchor="middle" font-size="11">OS core</text>';
+N.forEach(function(n,i){s+='<g class="nd" style="cursor:pointer" onclick="go(\''+n[1]+'\')"><circle cx="'+p[i][0]+'" cy="'+p[i][1]+'" r="33" fill="var(--card)" stroke="#d71920" stroke-width="2"/><text x="'+p[i][0]+'" y="'+(p[i][1]+4)+'" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">'+n[0]+'</text></g>'});
+return C("Connected company map",s+'</svg><p class="mute">Tap a department to open its workspace. Sales and Deals share the pipeline, and Operations opens the calendar.</p>')};
+V.pipe=function(){return C("Sales pipeline",'<div class="pg">'+DS.map(function(d,s){var l=deals.filter(function(x){return x.s==s});return '<div class="pc"><b>'+d+'</b> <span class="mute">'+l.length+' · '+R(l.reduce(function(a,x){return a+x.v},0))+'</span>'+l.map(function(x){var i=deals.indexOf(x);return '<div class="dl" style="--c:'+SC[s]+'"><b>'+esc(x.n)+'</b><br><span class="mute">'+esc(x.c)+' · '+R(x.v)+'</span><div class="row" style="margin-top:6px"><button class="btn s o" '+(s?"":"disabled")+' onclick="mv('+i+',-1)">←</button><button class="btn s" '+(s<3?"":"disabled")+' onclick="mv('+i+',1)">→</button></div></div>'}).join("")+'</div>'}).join("")+'</div>')+C("Add deal",'<input id="dn" placeholder="Deal name"><label>Customer</label><input id="dc"><label>Value (R)</label><input id="dv" type="number"><button class="btn" onclick="ad()">Add to Lead</button>')};
+function mv(i,d){deals[i].s+=d;add("Deal moved: "+deals[i].n+" → "+DS[deals[i].s]);draw()}
+function ad(){var n=$("dn").value.trim(),v=+$("dv").value;if(!n||!(v>0)){toast("Enter a deal name and value");return}deals.push({n:n,c:$("dc").value.trim()||"Unassigned",v:v,s:0});add("Deal added: "+n);draw()}
+V.cust=function(){var m={};orders.forEach(function(o){var e=m[o.c]=m[o.c]||{o:0,v:0};e.o++;if(o.paid)e.v+=o.tot});deals.forEach(function(d){m[d.c]=m[d.c]||{o:0,v:0}});
+return C("Customers",'<div class="wrap"><table><thead><tr><th>Customer</th><th>Orders</th><th>Paid</th></tr></thead><tbody>'+Object.keys(m).map(function(k){return '<tr><td>'+esc(k)+'</td><td>'+m[k].o+'</td><td>'+R(m[k].v)+'</td></tr>'}).join("")+'</tbody></table></div>')};
+V.cal=function(){var y=cal.getFullYear(),mo=cal.getMonth(),f=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate(),pre=y+"-"+String(mo+1).padStart(2,"0")+"-",c="";
+for(var i=0;i<f;i++)c+="<i></i>";for(var d=1;d<=n;d++){var k=pre+String(d).padStart(2,"0");c+='<b class="'+(evs.some(function(x){return x.d==k})?"ev":"")+'">'+d+'</b>'}
+var l=evs.filter(function(x){return x.d.indexOf(pre)==0}).sort(function(a,b){return a.d<b.d?-1:1});
+return '<div class="card"><div class="row"><button class="btn s o" onclick="cm(-1)">←</button><h3>'+cal.toLocaleString("en-ZA",{month:"long",year:"numeric"})+'</h3><button class="btn s o" onclick="cm(1)">→</button></div><div class="cg">'+["S","M","T","W","T","F","S"].map(function(x){return"<span>"+x+"</span>"}).join("")+c+'</div></div>'+C("Events this month",l.length?l.map(function(x){return '<div class="row ord"><span><b>'+esc(x.t)+'</b><br><span class="mute">'+x.d+' · '+x.k+'</span></span></div>'}).join(""):'<p class="mute">No events this month.</p>')+C("Add event",'<input id="et" placeholder="Title"><label>Date</label><input id="ed" type="date"><label>Type</label><select id="ek"><option>Meeting</option><option>Site visit</option><option>Installation</option><option>Delivery</option><option>Production deadline</option><option>Follow-up</option></select><button class="btn" onclick="ae()">Add event</button>')};
+function cm(d){cal=new Date(cal.getFullYear(),cal.getMonth()+d,1);draw()}
+function ae(){var t=$("et").value.trim(),d=$("ed").value;if(!t||!d){toast("Enter a title and date");return}evs.push({d:d,t:t,k:$("ek").value});cal=new Date(+d.slice(0,4),+d.slice(5,7)-1,1);add("Event added: "+t);draw()}
+V.inv=function(){return C("Inventory",stock.map(function(x,i){return '<div class="row ord"><span><b>'+esc(x.n)+'</b><br><span class="mute">Minimum '+x.m+'</span></span><span>'+(x.q<=x.m?'<span class="pill">Low</span> ':"")+'<button class="btn s o" onclick="sk('+i+',-1)">−</button> <b>'+x.q+'</b> <button class="btn s o" onclick="sk('+i+',1)">+</button></span></div>'}).join(""))};
+function sk(i,d){stock[i].q=Math.max(0,stock[i].q+d);add("Stock adjusted: "+stock[i].n+" → "+stock[i].q);draw()}
+V.eq=function(){return C("Equipment register",eqp.map(function(x,i){return '<div class="row ord"><span><b>'+esc(x.n)+'</b><br><span class="mute">'+x.l+'</span></span><span>'+(x.f?'<span class="pill">Fault reported</span> <button class="btn s o" onclick="ef('+i+')">Resolve</button>':'<button class="btn s" onclick="ef('+i+')">Report fault</button>')+'</span></div>'}).join(""))};
+function ef(i){eqp[i].f=eqp[i].f?0:1;add((eqp[i].f?"Fault reported: ":"Fault resolved: ")+eqp[i].n);draw()}
+V.fin=function(){var inc=0,out=0,ex=0;orders.forEach(function(o){if(o.paid)inc+=o.tot;else if(o.st>=4)out+=o.tot});exps.forEach(function(e){ex+=e.a});
+return '<div class="kp"><div class="k"><small>Income</small><div>'+R(inc)+'</div></div><div class="k"><small>Expenses</small><div>'+R(ex)+'</div></div><div class="k"><small>Net</small><div>'+R(inc-ex)+'</div></div><div class="k"><small>Outstanding</small><div>'+R(out)+'</div></div></div>'+C("Cash position",donut(inc,out,ex))+C("Income (paid orders)",orders.filter(function(o){return o.paid}).map(function(o){return '<div class="row ord"><span>'+o.id+' · '+esc(o.c)+'</span><b>'+R(o.tot)+'</b></div>'}).join("")||'<p class="mute">No payments recorded.</p>')+C("Expenses",exps.map(function(e){return '<div class="row ord"><span>'+esc(e.n)+'</span><b>'+R(e.a)+'</b></div>'}).join("")+'<label>Expense</label><input id="xn"><label>Amount (R)</label><input id="xa" type="number"><button class="btn" onclick="ax()">Record expense</button>')};
+function ax(){var n=$("xn").value.trim(),a=+$("xa").value;if(!n||!(a>0)){toast("Enter an expense and amount");return}exps.push({n:n,a:a});add("Expense recorded: "+n+" "+R(a));draw()}
+V.mkt=function(){return C("Campaigns",camps.map(function(c,i){return '<div class="row ord"><span><b>'+esc(c.n)+'</b><br><span class="mute">'+c.ch+'</span></span><button class="btn s o" onclick="cc('+i+')">'+CS[c.s]+' ›</button></div>'}).join(""))+C("New campaign",'<input id="mn" placeholder="Campaign name"><label>Channel</label><select id="mc"><option>WhatsApp</option><option>Facebook</option><option>Email</option><option>In store</option></select><button class="btn" onclick="am()">Add campaign</button>')};
+function cc(i){camps[i].s=(camps[i].s+1)%3;add("Campaign "+camps[i].n+" → "+CS[camps[i].s]);draw()}
+function am(){var n=$("mn").value.trim();if(!n){toast("Enter a campaign name");return}camps.push({n:n,ch:$("mc").value,s:0});add("Campaign added: "+n);draw()}
+V.kb=function(){return C("Knowledge base",kb.map(function(a){return '<details class="ord"><summary><b>'+esc(a.t)+'</b></summary><p class="mute">'+esc(a.b)+'</p></details>'}).join(""))+C("Add article",'<input id="kt" placeholder="Title"><label>Content</label><textarea id="kc" rows="3"></textarea><button class="btn" onclick="ak()">Save article</button>')};
+function ak(){var t=$("kt").value.trim(),b=$("kc").value.trim();if(!t||!b){toast("Enter a title and content");return}kb.push({t:t,b:b});add("Article added: "+t);draw()}
+function bars(d){var m=Math.max.apply(null,d.map(function(x){return x[1]}))||1;return d.map(function(x){return '<div class="row" style="margin:5px 0;flex-wrap:nowrap"><span style="width:130px;font-size:12px">'+x[0]+'</span><div style="flex:1;background:var(--bg);border-radius:5px"><div style="height:12px;border-radius:5px;background:var(--red);width:'+Math.round(x[1]/m*100)+'%"></div></div><b style="width:70px;text-align:right;font-size:12px">'+x[2]+'</b></div>'}).join("")}
+V.rep=function(){return C("Orders by stage",bars(ST.map(function(s,i){var n=orders.filter(function(o){return o.st==i}).length;return[s,n,n]})))+C("Paid revenue by branch",bars(BR.map(function(b){var r=0;orders.forEach(function(o){if(o.b==b&&o.paid)r+=o.tot});return[b,r,R(r)]})))+C("Inventory insight",'<p>'+stock.filter(function(x){return x.q<=x.m}).length+' of '+stock.length+' stock lines are at or below minimum.</p>')};
+V.ai=function(){return C("AI assistant",'<p>The AI assistant is not connected yet.</p><p class="mute">A real assistant needs a backend that calls an AI service with a server-side key and checks each user’s role before it returns any records. Until that exists, this tab shows no scripted answers.</p>')};
+document.documentElement.setAttribute("data-theme","dark");
+var SC=["#94a3b8","#fb923c","#ef4444","#34d399"];
+function donut(a,b,c){var t=(a+b+c)||1,p=Math.round(a/t*100),q=p+Math.round(b/t*100);return '<div class="row" style="gap:18px;justify-content:flex-start"><div style="width:120px;height:120px;border-radius:50%;background:conic-gradient(#34d399 0 '+p+'%,#fb923c '+p+'% '+q+'%,#ef4444 '+q+'% 100%);display:grid;place-items:center"><div style="width:78px;height:78px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:800">'+p+'%</div></div><div class="mute"><span style="color:#34d399">●</span> Paid income '+R(a)+'<br><span style="color:#fb923c">●</span> Outstanding '+R(b)+'<br><span style="color:#ef4444">●</span> Expenses '+R(c)+'</div></div>'}
+var DEP=[["Sales","pipe","#ff4048"],["Deals","pipe","#ff7a45"],["Marketing","mkt","#f59e0b"],["Customers","cust","#fb7185"],["Operations","cal","#2dd4bf"],["Production","home","#34d399"],["Back Office","inv","#eab308"],["Finance","fin","#a3e635"],["Intelligence","rep","#7dd3fc"],["Knowledge","kb","#e5e7eb"]];
+function dm(){var low=stock.filter(function(x){return x.q<=x.m}).length,inc=0,ex=0,cu={};orders.forEach(function(o){cu[o.c]=1;if(o.paid)inc+=o.tot});exps.forEach(function(e){ex+=e.a});
+return[deals.filter(function(d){return d.s<3}).length+" open deals",R(deals.reduce(function(a,d){return a+d.v},0))+" pipeline",camps.filter(function(c){return c.s==1}).length+" active campaigns",Object.keys(cu).length+" customers",evs.length+" scheduled events",orders.filter(function(o){return o.st>=4&&o.st<10}).length+" jobs in flight",low+" low-stock lines",R(inc-ex)+" net",orders.length+" orders tracked",kb.length+" articles"]}
+V.map=function(){var cx=230,cy=230,s='<svg viewBox="0 0 460 460" style="width:100%;max-width:560px;display:block;margin:auto" role="img" aria-label="Connected company map">',pts=DEP.map(function(d,i){var a=i/10*6.2832-1.5708;return{x:cx+150*Math.cos(a),y:cy+150*Math.sin(a),lx:cx+182*Math.cos(a),ly:cy+182*Math.sin(a)}});
+s+='<defs><radialGradient id="cg"><stop offset="0" stop-color="#ff4048" stop-opacity=".9"/><stop offset="1" stop-color="#d71920" stop-opacity="0"/></radialGradient></defs><circle cx="230" cy="230" r="95" fill="url(#cg)" opacity=".55"/>';
+for(var i=0;i<150;i++){var a=Math.sin(i*12.9898)*43758.5453,r=(a-Math.floor(a))*100+8,t=i*2.399;s+='<circle cx="'+(cx+r*Math.cos(t)).toFixed(1)+'" cy="'+(cy+r*Math.sin(t)).toFixed(1)+'" r="'+(i%7?1:1.8)+'" fill="#fff" opacity="'+(0.25+(i%5)*0.12)+'"/>'}
+pts.forEach(function(p,i){s+='<path class="fl" d="M230 230Q'+((p.x+230)/2+(i%2?14:-14))+' '+((p.y+230)/2)+' '+p.x+' '+p.y+'" fill="none" stroke="'+DEP[i][2]+'" stroke-width="1.5" stroke-opacity=".8"/>'});
+DEP.forEach(function(d,i){var p=pts[i],an=p.lx<cx-5?"end":p.lx>cx+5?"start":"middle";s+='<g class="nd" style="cursor:pointer" onclick="go(\''+d[1]+'\')"><circle cx="'+p.x+'" cy="'+p.y+'" r="13" fill="#0e1013" stroke="'+d[2]+'" stroke-width="2"/><circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="'+d[2]+'"/><text x="'+p.lx+'" y="'+(p.ly+3)+'" text-anchor="'+an+'" font-size="10" letter-spacing="1.2" font-weight="700" fill="var(--ink)">'+d[0].toUpperCase()+'</text></g>'});
+s+='<text x="230" y="228" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" letter-spacing="1.5">COPYSTAR</text><text x="230" y="242" text-anchor="middle" font-size="9" fill="#fff" opacity=".8">OPERATING CORE</text></svg>';
+var m=dm();return '<div class="card"><div class="mt">THE COMPANY MAP</div>'+s+'</div><div class="grid">'+DEP.map(function(d,i){return '<div class="card mc" style="border-top:2px solid '+d[2]+'" onclick="go(\''+d[1]+'\')"><small style="color:'+d[2]+'">'+d[0].toUpperCase()+'</small><div>'+m[i]+'</div></div>'}).join("")+'</div>'};
+var LOGO="data:image/png;base64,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",CI=["eq","monitor","phone","sun"];
+document.querySelectorAll("img[data-l]").forEach(function(i){i.src=LOGO});document.documentElement.style.setProperty("--logo","url("+LOGO+")");
+function jump(id){$(id).scrollIntoView({behavior:"smooth",block:"start"})}
+function tgp(){$("pf").classList.toggle("hide",$("sv").value!="0")}
+function pick(i){$("sv").value=i;tgp();jump("rq")}
+CATS.forEach(function(c,i){var d=document.createElement("div");d.className="sc2";d.innerHTML=ico(CI[i])+"<h4>"+c[0]+"</h4><p>"+c[1]+"</p><button class=\"pl\" onclick=\"pick("+i+")\">"+c[2]+"</button>";$("cats").appendChild(d);var o=document.createElement("option");o.value=i;o.textContent=c[0];$("sv").appendChild(o)});
+$("sv").onchange=tgp;
+var _d=draw;draw=function(){_d();wsdraw()};draw();
+</script>
+</body>
+</html>
