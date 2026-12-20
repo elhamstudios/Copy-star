@@ -479,7 +479,7 @@ footer{color:#747c87}
 @media(max-width:1050px){.map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.module-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
  .sidebar{background:rgba(16,18,22,.94);backdrop-filter:blur(18px);width:62px}
- .brand img{width:42px;height:24px;object-fit:cover;object-position:left center}
+ .brand img{width:46px;max-width:46px;height:auto;max-height:25px;object-fit:contain;object-position:center}
  .nav-item{border-radius:6px}
  .main{background:var(--os-bg)}
  .company-map{padding:16px}
