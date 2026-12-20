@@ -2,6 +2,13 @@ const orders = [];
 const $ = (id) => document.getElementById(id);
 const toast = (message) => { const el=$("toast"); el.textContent=message; el.classList.add("show"); clearTimeout(window.__toastTimer); window.__toastTimer=setTimeout(()=>el.classList.remove("show"),3200); };
 let activeView="overview";
+const modulePages={
+ pipeline:{title:"Sales pipeline",kicker:"SALES & DEALS",intro:"Move every customer enquiry from first contact to an approved job.",stats:[["NEW ENQUIRIES","—"],["QUOTES IN REVIEW","—"],["AWAITING CUSTOMER","—"],["WON JOBS","—"]],cards:[["New enquiries","Review incoming requirements, assign an owner and confirm next steps."],["Quotation desk","Prepare accurate quotations and track customer decisions."],["Follow-up queue","Keep open conversations moving with clear next actions."],["Won opportunities","Convert approved quotations into scheduled work."]]},
+ schedule:{title:"Team schedule",kicker:"PEOPLE & CAPACITY",intro:"Coordinate appointments, site visits, installations and production commitments.",stats:[["TODAY","—"],["SITE VISITS","—"],["INSTALLATIONS","—"],["OVERDUE TASKS","—"]],cards:[["Daily calendar","Plan meetings, site visits, deliveries and customer appointments."],["Team capacity","See assignments and workload by team or branch."],["Deadlines","Track promised dates and identify scheduling conflicts."],["Reminders","Keep important follow-ups and handovers visible."]]},
+ intelligence:{title:"Business intelligence",kicker:"PERFORMANCE & INSIGHTS",intro:"Understand business performance using verified operational and financial records.",stats:[["REVENUE","—"],["QUOTE CONVERSION","—"],["JOB TURNAROUND","—"],["SERVICE LEVEL","—"]],cards:[["Performance trends","Review revenue, enquiry volume and delivery performance over time."],["Margin & cost signals","Identify cost movements and jobs that need attention."],["Operational exceptions","Surface delayed jobs, unresolved issues and missed follow-ups."],["Management brief","A concise summary based on connected, permissioned business data."]]},
+ knowledge:{title:"Knowledge base",kicker:"COMPANY KNOWLEDGE",intro:"Keep approved procedures, product information and team guidance in one place.",stats:[["DOCUMENTS","—"],["PROCEDURES","—"],["PRODUCT GUIDES","—"],["RECENT UPDATES","—"]],cards:[["Standard procedures","Store approved processes for sales, service and operations."],["Product & service guides","Keep product specifications and service information accessible."],["Team onboarding","Give new employees clear role-specific guidance."],["Policies & templates","Maintain approved forms, checklists and customer templates."]]}
+};
+
 const invitations=[];
 const rolePages={
  owner:{title:"Owner dashboard",intro:"Your complete view of CopyStar performance, people and branches.",metrics:[["TOTAL REQUESTS","—","All customer enquiries"],["QUOTATIONS","—","Awaiting customer decisions"],["TEAM MEMBERS","0","Invitations and access"],["ACTIVE BRANCHES","—","Branch records pending"]],sections:[["Business overview","Monitor enquiries, quotations, fulfilment and branch performance."],["Team & invitations","Invite employees into one of eight approved positions."],["Business controls","Review settings, branches, approvals and operational activity."]]},
@@ -34,20 +41,26 @@ function startCustomerMotion(){
 function setView(view){
  if(view==="team")view="owner";
  activeView=view;
- const customer=view==="customer", role=rolePages[view];
- $("staff-view").classList.toggle("hidden",customer||!!role);
+ const customer=view==="customer", role=rolePages[view], module=modulePages[view];
+ $("staff-view").classList.toggle("hidden",customer||!!role||!!module);
  $("customer-view").classList.toggle("hidden",!customer);
- $("role-workspace").classList.toggle("hidden",!role);
- $("page-title").textContent=customer?"Customer portal":role?role.title:({overview:"Overview",orders:"Enquiries & orders",customers:"Customers",quotations:"Quotations",production:"Production",inventory:"Inventory",equipment:"Equipment",finance:"Finance",reports:"Reports",team:"Team & access"}[view]||"Overview");
+ $ ("role-workspace").classList.toggle("hidden",!role);
+ $("module-workspace").classList.toggle("hidden",!module);
+ $("page-title").textContent=customer?"Customer portal":role?role.title:({overview:"Overview",orders:"Enquiries & orders",customers:"Customers",quotations:"Quotations",production:"Production",inventory:"Inventory",equipment:"Equipment",finance:"Finance",reports:"Reports",team:"Team & access",pipeline:"Sales pipeline",schedule:"Schedule",intelligence:"Intelligence",knowledge:"Knowledge base"}[view]||"Overview");
  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===(view==="owner"?"team":view)));
  if(role) renderRole(view);
+ if(module) renderModule(view);
  if(customer){
    $("customer-view").classList.remove("customer-view-enter");
    void $("customer-view").offsetWidth;
    $("customer-view").classList.add("customer-view-enter");
    startCustomerMotion();
  }else if(customerWordTimer){clearInterval(customerWordTimer);customerWordTimer=null;}
- if(!customer&&!role) renderOrders(view);
+ if(!customer&&!role&&!module) renderOrders(view);
+}
+function renderModule(key){
+ const data=modulePages[key]; if(!data)return;
+ $("module-workspace").innerHTML='<div class="module-welcome"><div><div class="eyebrow">'+data.kicker+'</div><h2>'+data.title+'</h2><p>'+data.intro+'</p></div><span class="sample-note">LIVE DATA CONNECTION REQUIRED</span></div><div class="module-stats">'+data.stats.map(s=>'<article class="module-stat"><span>'+s[0]+'</span><strong>'+s[1]+'</strong></article>').join('')+'</div><div class="module-cards">'+data.cards.map((c,i)=>'<article class="module-card"><div class="module-card-top"><span>0'+(i+1)+'</span><span class="module-arrow">↗</span></div><h3>'+c[0]+'</h3><p>'+c[1]+'</p></article>').join('')+'</div><div class="module-note"><b>Data integrity first</b><p>These are the planned workspace areas. Metrics remain blank until verified CopyStar records are connected. No illustrative figures are presented as real business results.</p></div>';
 }
 function renderRole(role){
  const data=rolePages[role];if(!data)return;
