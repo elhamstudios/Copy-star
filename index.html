@@ -26,6 +26,10 @@
       <button class="nav-item" data-view="equipment"><span>▤</span> Equipment</button>
       <button class="nav-item" data-view="finance"><span>＄</span> Finance</button>
       <button class="nav-item" data-view="reports"><span>▥</span> Reports</button>
+      <button class="nav-item" data-view="pipeline"><span>⇢</span> Sales pipeline</button>
+      <button class="nav-item" data-view="schedule"><span>▦</span> Schedule</button>
+      <button class="nav-item" data-view="intelligence"><span>⌁</span> Intelligence</button>
+      <button class="nav-item" data-view="knowledge"><span>▤</span> Knowledge base</button>
       <button class="nav-item" data-view="assistant"><span>✦</span> AI assistant</button>
       <div class="sidebar-bottom"><div class="online-dot"></div><div><b>Workspace ready</b><small>ELHAM CopyStar OS</small></div></div>
     </aside>
@@ -34,6 +38,18 @@
       <div class="demo-banner">DEMONSTRATION ENVIRONMENT · SAMPLE DATA ONLY · NOT CONNECTED TO LIVE COPYSTAR SYSTEMS</div>
       <section id="staff-view">
         <div class="welcome-row"><div><h2>Good day, CopyStar team.</h2><p>Your customer requests and business operations at a glance.</p></div><button class="primary-btn" id="new-order-btn">＋ New order</button></div>
+        <section class="company-map panel" id="company-map">
+          <div class="map-heading"><div><div class="eyebrow">THE CONNECTED WORKSPACE</div><h3>CopyStar company map</h3><p>One view of how every part of the business connects.</p></div><span class="live-label"><i></i> SYSTEM OVERVIEW</span></div>
+          <div class="map-grid">
+            <button class="map-node node-sales" data-view="pipeline"><span class="node-index">01</span><span class="node-title">Sales & deals</span><small>Enquiries · Quotes · Follow-ups</small><b>Open pipeline ↗</b></button>
+            <button class="map-node node-customers" data-view="customers"><span class="node-index">02</span><span class="node-title">Customers</span><small>Profiles · History · Requests</small><b>Customer desk ↗</b></button>
+            <button class="map-node node-operations" data-view="production"><span class="node-index">03</span><span class="node-title">Operations</span><small>Jobs · Production · Equipment</small><b>Operations ↗</b></button>
+            <button class="map-node node-backoffice" data-view="finance"><span class="node-index">04</span><span class="node-title">Back office</span><small>Invoices · Payments · Finance</small><b>Finance desk ↗</b></button>
+            <button class="map-node node-intelligence" data-view="intelligence"><span class="node-index">05</span><span class="node-title">Intelligence</span><small>Performance · Insights · Exceptions</small><b>View insights ↗</b></button>
+            <button class="map-node node-knowledge" data-view="knowledge"><span class="node-index">06</span><span class="node-title">Knowledge base</span><small>Processes · Guides · Documents</small><b>Open library ↗</b></button>
+          </div>
+          <div class="map-foot"><span>BUILT FOR COPYSTAR OPERATIONS</span><span>Connected modules · Role-aware workspaces</span></div>
+        </section>
         <div class="metric-grid">
           <article class="metric"><span>OPEN REQUESTS</span><strong id="metric-open">0</strong><small>Awaiting fulfilment</small></article>
           <article class="metric"><span>QUOTES TO REVIEW</span><strong id="metric-quotes">0</strong><small>Pending customer response</small></article>
@@ -56,6 +72,7 @@
         </section><aside class="panel help-panel"><h3>What happens next?</h3><div class="help-step"><b>1</b><p><strong>Send your request</strong><small>Share your business requirements.</small></p></div><div class="help-step"><b>2</b><p><strong>We review it</strong><small>The relevant team reviews your requirements.</small></p></div><div class="help-step"><b>3</b><p><strong>Receive your quote</strong><small>Receive a response and quotation where applicable.</small></p></div><div class="help-step"><b>4</b><p><strong>We get to work</strong><small>Next steps are agreed with you before work begins.</small></p></div><div class="contact-card"><small>NEED HELP?</small><strong>(010) 442 8950</strong><span>sales@copystar.co.za</span><span>460 Ontdekkers Rd, Florida Park, Roodepoort</span></div></aside></div>
       </section>
       <section id="role-workspace" class="hidden"></section>
+      <section id="module-workspace" class="hidden"></section>
       <footer>ELHAM CopyStar OS <span>•</span> Built by ELHAM Studios</footer>
     </main>
   </div>
