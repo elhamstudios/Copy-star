@@ -48,7 +48,7 @@ function setView(view){
  $("customer-view").classList.toggle("hidden",!customer);
  $ ("role-workspace").classList.toggle("hidden",!role);
  $("module-workspace").classList.toggle("hidden",!module);
- $("page-title").textContent=customer?"Customer portal":role?role.title:({overview:"Overview",orders:"Enquiries & orders",customers:"Customers",quotations:"Quotations",production:"Production",inventory:"Inventory",equipment:"Equipment",finance:"Finance",reports:"Reports",team:"Team & access",pipeline:"Sales pipeline",schedule:"Schedule",intelligence:"Intelligence",knowledge:"Knowledge base"}[view]||"Overview");
+ $("page-title").textContent=customer?"Customer portal":role?role.title:({overview:"Overview",orders:"Enquiries & orders",customers:"Customers",quotations:"Quotations",production:"Production",inventory:"Inventory",equipment:"Equipment",finance:"Finance",reports:"Reports",team:"Team & access",pipeline:"Sales pipeline",marketing:"Marketing",schedule:"Schedule",intelligence:"Intelligence",knowledge:"Knowledge base"}[view]||"Overview");
  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===(view==="owner"?"team":view)));
  if(role) renderRole(view);
  if(module) renderModule(view);
